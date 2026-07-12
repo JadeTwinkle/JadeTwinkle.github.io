@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="794" height="498" viewBox="0 0 794 498" fill="none" role="img" aria-label="Blue portfolio folder">
+  <!-- Rear tab and long raised handle, matched to the supplied perspective reference. -->
+  <path fill="#1E78B7" d="M78 0h226c16.6 0 30 13.4 30 30v22h385c24.9 0 45 20.1 45 45v78h-25V98c0-11.6-9.4-21-21-21H334v98H48V30C48 13.4 61.4 0 78 0Z"/>
+  <!-- Paper-colored opening keeps the handle visibly hollow. -->
+  <path fill="#F4F1E9" d="M74 77h644c11.6 0 21 9.4 21 21v50H74V77Z"/>
+  <!-- Staggered inner documents make the opening read as a working portfolio, not an empty icon. -->
+  <path d="M118 103h531l20 53H103l15-53Z" fill="#FBF9F2"/>
+  <path d="M154 91h461l18 57H137l17-57Z" fill="#E8F1F4"/>
+  <!-- The front sheet is a subtly tapered trapezoid rather than a CSS rectangle. -->
+  <path fill="#3AA7D8" d="M30 148h734c18.5 0 32.6 16.6 29.6 34.8L769 498H25L.4 182.8C-2.6 164.6 11.5 148 30 148Z"/>
+</svg>

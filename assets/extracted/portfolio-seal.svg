@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Product AI UX Design seal">
+  <defs>
+    <path id="sealPath" d="M 60,60 m -39,0 a 39,39 0 1,1 78,0 a 39,39 0 1,1 -78,0"/>
+  </defs>
+  <text fill="#087dcc" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2.1">
+    <textPath href="#sealPath" startOffset="2%">PRODUCT · AI · UX · DESIGN · </textPath>
+  </text>
+  <path fill="#151c25" d="M60 45c1.4 9.2 5.8 13.6 15 15-9.2 1.4-13.6 5.8-15 15-1.4-9.2-5.8-13.6-15-15 9.2-1.4 13.6-5.8 15-15Z"/>
+</svg>

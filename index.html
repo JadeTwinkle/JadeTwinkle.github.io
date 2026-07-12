@@ -1,201 +1,4410 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>吴琬晶 - 产品经理 & 服务设计师</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>吴琬晶 - AI 产品经理作品集</title>
+  <style>
+    :root {
+      --paper: #f4f1e9;
+      --paper-2: #eeeadd;
+      --ink: #24262d;
+      --muted: #6f736f;
+      --line: #c9c5b9;
+      --blue: #08aef0;
+      --blue-deep: #087dcc;
+      --blue-dark: #0872bd;
+      --fog: #d7d9dd;
+      --cream-card: #dedbcc;
+      --coral: #e7663f;
+      --moss: #748a63;
+      --shadow: 0 20px 48px rgba(24, 34, 46, 0.14);
+      color-scheme: light;
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Aptos", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--paper);
+      background-image: url("assets/extracted/paper-texture-tile.png");
+      background-repeat: repeat;
+      color: var(--ink);
+      overflow-x: hidden;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1643px, 100%);
+      margin: 0 auto;
+      background:
+        linear-gradient(90deg, rgba(36, 38, 45, 0.035) 1px, transparent 1px) 0 0 / 11.111% 100%,
+        url("assets/extracted/paper-texture-tile.png") repeat,
+        var(--paper);
+      box-shadow: 0 0 0 1px rgba(36, 38, 45, 0.08);
+    }
+
+    .top-line,
+    .folio-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      min-height: 65px;
+      padding: 0 clamp(22px, 2vw, 34px);
+      font-size: 14px;
+      text-transform: uppercase;
+      color: #282a30;
+      background-color: rgba(244, 241, 233, 0.9);
+      background-image: url("assets/extracted/paper-texture-tile.png");
+      backdrop-filter: blur(12px);
+    }
+
+    .top-line {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .top-line nav {
+      justify-self: end;
+      display: flex;
+      gap: 4px;
+    }
+
+    .nav-pill {
+      min-height: 42px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    .nav-pill:hover,
+    .nav-pill.is-active {
+      border-color: var(--line);
+      background: #fbf8ec;
+    }
+
+    .folio-bar {
+      position: relative;
+      z-index: 2;
+      margin-top: 0;
+    }
+
+    .folio-bar span:nth-child(2) {
+      justify-self: center;
+    }
+
+    .folio-bar span:nth-child(3) {
+      justify-self: end;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 827px;
+      padding: clamp(78px, 5.8vw, 96px) clamp(52px, 5.5vw, 92px) 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-title {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-family: "Bahnschrift", "Microsoft YaHei UI", "Aptos Display", "Aptos", sans-serif;
+      font-size: clamp(106px, 12.25vw, 202px);
+      line-height: 0.84;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: none;
+      white-space: nowrap;
+      max-width: none;
+    }
+
+    .folder-stage {
+      position: absolute;
+      z-index: 2;
+      left: 52.5%;
+      bottom: -8px;
+      width: min(792px, 50vw);
+      height: min(500px, 31vw);
+      min-height: 265px;
+      transform: translateX(-50%);
+    }
+
+    .folder-art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .folder-tab {
+      position: absolute;
+      width: 42%;
+      height: 28%;
+      left: 7%;
+      top: 0;
+      background: var(--blue-deep);
+      border-radius: 18px 18px 0 0;
+      box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.07);
+    }
+
+    .folder-handle {
+      position: absolute;
+      inset: 48px 9% auto 48%;
+      height: 96px;
+      border: 22px solid var(--blue-deep);
+      border-left: 0;
+      border-bottom: 0;
+      border-radius: 0 14px 0 0;
+    }
+
+    .folder-front {
+      position: absolute;
+      inset: 136px 0 0 0;
+      background: var(--blue);
+      border-radius: 18px 18px 0 0;
+      box-shadow:
+        inset 0 9px 0 rgba(255, 255, 255, 0.12),
+        0 -6px 0 rgba(0, 0, 0, 0.03);
+    }
+
+    .hero-badge {
+      position: absolute;
+      z-index: 5;
+      left: 61.5%;
+      bottom: 58px;
+      display: grid;
+      width: 68px;
+      height: 68px;
+      place-items: center;
+      border-radius: 50%;
+      background: #c7ff00;
+      color: #111820;
+      font-family: "Bahnschrift", "Microsoft YaHei UI", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 0.95;
+      text-align: center;
+    }
+
+    .hero-seal {
+      position: absolute;
+      z-index: 5;
+      top: 88px;
+      right: 25.5%;
+      width: 96px;
+      height: 96px;
+      color: var(--blue-dark);
+      transform: rotate(-10deg);
+      pointer-events: none;
+    }
+
+    .hero-seal .seal-fallback span {
+      position: absolute;
+      left: 43px;
+      top: 43px;
+      width: 10px;
+      height: 10px;
+      transform: rotate(calc(var(--i) * 15deg)) translateY(-42px);
+      transform-origin: 5px 5px;
+      font-family: "Bahnschrift", "Microsoft YaHei UI", sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .hero-seal .seal-fallback b {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      font-size: 28px;
+      font-weight: 400;
+      transform: rotate(14deg);
+    }
+
+    .hero-sparkle {
+      position: absolute;
+      z-index: 5;
+      top: 250px;
+      right: 5.5%;
+      color: var(--blue);
+      font-size: 34px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .asset-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+    }
+
+    .has-asset > .asset-image {
+      opacity: 1;
+    }
+
+    .has-asset > .asset-fallback {
+      display: none;
+    }
+
+    .hero-seal > .asset-image,
+    .hero-sparkle > .asset-image {
+      position: absolute;
+      inset: 0;
+    }
+
+    .edition-card,
+    .strategy-card,
+    .contact-card {
+      position: absolute;
+      z-index: 4;
+      background: var(--ink);
+      color: #f4f1e6;
+      border-radius: 8px;
+      box-shadow: 0 18px 38px rgba(20, 20, 22, 0.22);
+    }
+
+    .edition-card {
+      left: clamp(190px, 17.4vw, 286px);
+      top: 322px;
+      width: min(300px, 24vw);
+      min-width: 225px;
+      padding: 22px 22px 16px;
+      transform: none;
+    }
+
+    .edition-card p,
+    .strategy-card p,
+    .contact-card p {
+      margin: 0;
+    }
+
+    .card-rule {
+      height: 1px;
+      margin: 30px 0 9px;
+      background: rgba(244, 241, 230, 0.22);
+    }
+
+    .card-mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(244, 241, 230, 0.82);
+      font-size: 15px;
+    }
+
+    .tiny-icons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tiny-icons i,
+    .contact-icon {
+      width: 18px;
+      height: 18px;
+      border: 1px solid rgba(244, 241, 230, 0.74);
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 10px;
+      font-style: normal;
+    }
+
+    .send-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f4f1e6;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+    }
+
+    .strategy-card {
+      right: clamp(86px, 10.5vw, 174px);
+      top: 450px;
+      width: min(360px, 27vw);
+      min-width: 245px;
+      padding: 22px 24px;
+      transform: none;
+    }
+
+    .strategy-card button {
+      width: 100%;
+      min-height: 36px;
+      display: grid;
+      grid-template-columns: 28px 1fr 22px;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      border-bottom: 1px solid rgba(244, 241, 230, 0.12);
+      background: transparent;
+      color: rgba(244, 241, 230, 0.84);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .strategy-card button:last-child {
+      border-bottom: 0;
+    }
+
+    .strategy-card button.is-selected {
+      color: #ffffff;
+    }
+
+    .strategy-card .mark {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nameplate {
+      position: absolute;
+      z-index: 3;
+      top: 190px;
+      right: clamp(54px, 5.3vw, 88px);
+      width: min(290px, 23vw);
+      text-align: left;
+    }
+
+    .nameplate strong {
+      display: block;
+      font-family: "STSong", "SimSun", "Songti SC", "Noto Serif CJK SC", serif;
+      font-size: clamp(46px, 3.55vw, 59px);
+      line-height: 1;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0.08em;
+    }
+
+    .nameplate span {
+      display: block;
+      margin-top: 14px;
+      max-width: 230px;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+
+    .hero-scope-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(36, 38, 45, 0.42);
+    }
+
+    .hero-scope-tags i {
+      display: inline-flex;
+      min-height: 30px;
+      align-items: center;
+      padding: 0 14px;
+      border: 1px solid rgba(36, 38, 45, 0.48);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 11px;
+      font-style: normal;
+    }
+
+    .hero-scope-tags i:first-child {
+      border-color: var(--blue-dark);
+      color: var(--blue-dark);
+    }
+
+    .hero-tagline {
+      position: absolute;
+      z-index: 3;
+      left: clamp(42px, 5.5vw, 82px);
+      bottom: 92px;
+      width: 330px;
+      font-family: "Bahnschrift", "Microsoft YaHei UI", "Aptos Display", sans-serif;
+      font-size: clamp(21px, 1.72vw, 28px);
+      line-height: 1.22;
+      text-transform: none;
+      font-weight: 800;
+      padding-top: 48px;
+      border-top: 1px solid rgba(36, 38, 45, 0.5);
+    }
+
+    .hero-tagline::before {
+      content: "MY MISSION  ↗";
+      position: absolute;
+      top: 16px;
+      left: 0;
+      color: var(--blue-dark);
+      font-family: "Bahnschrift", "Microsoft YaHei UI", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-actions {
+      position: absolute;
+      z-index: 6;
+      right: clamp(22px, 6vw, 92px);
+      bottom: 54px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 901px) {
+      .hero-actions {
+        display: none;
+      }
+
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid rgba(36, 38, 45, 0.18);
+      background: rgba(244, 241, 230, 0.88);
+      color: var(--ink);
+      text-transform: uppercase;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .action-link.primary {
+      background: var(--ink);
+      color: #f4f1e6;
+    }
+
+    .panel {
+      position: relative;
+      min-height: 560px;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .panel-inner {
+      padding: clamp(28px, 5vw, 72px);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .blue-band {
+      background: #0ba8e6;
+      color: #f7f4ea;
+    }
+
+    .tab-strip {
+      position: relative;
+      display: flex;
+      align-items: end;
+      min-height: 108px;
+      padding: 0 clamp(12px, 6vw, 96px);
+      background-color: var(--paper);
+      background-image: url("assets/extracted/paper-texture-tile.png");
+      isolation: isolate;
+    }
+
+    .tab-strip::before {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 62px;
+      border-radius: 0 22px 0 0;
+      background: #075f9f;
+      box-shadow: inset 0 -1px rgba(255, 255, 255, 0.16);
+    }
+
+    .tab-strip::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: 0;
+      bottom: 0;
+      width: clamp(76px, 6vw, 104px);
+      height: 38px;
+      border-radius: 18px 18px 0 0;
+      background: #075f9f;
+    }
+
+    .tab-button {
+      position: relative;
+      min-width: clamp(270px, 25vw, 410px);
+      min-height: 72px;
+      margin-right: -22px;
+      padding: 0 44px;
+      border: 0;
+      clip-path: polygon(0 0, calc(100% - 62px) 0, 100% 100%, 0 100%);
+      border-radius: 18px 0 0 0;
+      background: #087bc0;
+      color: #f7f4ea;
+      text-transform: uppercase;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-align: left;
+      transform-origin: bottom left;
+      transition:
+        min-height 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 320ms ease,
+        color 320ms ease,
+        filter 320ms ease;
+    }
+
+    .tab-button::after {
+      content: "→";
+      float: right;
+      margin-left: 26px;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1;
+      opacity: 0.72;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+    }
+
+    .tab-button:hover::after,
+    .tab-button:focus-visible::after {
+      transform: translateX(8px);
+      opacity: 1;
+    }
+
+    .tab-button:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: -6px;
+    }
+
+    .tab-button.is-active {
+      background: #0ba8e6;
+      min-height: 94px;
+      transform: none;
+      z-index: 2;
+      filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.62));
+    }
+
+    .tab-button:not(.is-active) {
+      z-index: 1;
+    }
+
+    .tab-button[aria-selected="true"]::after {
+      transform: translateX(5px);
+      opacity: 1;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .section-kicker::after {
+      content: "";
+      width: 46px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.42;
+    }
+
+    .browser-card {
+      width: min(420px, 100%);
+      aspect-ratio: 0.96;
+      padding: 24px;
+      border-radius: 2px;
+      background: #f0f2ed;
+      box-shadow: var(--shadow);
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .browser-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .browser-dots i:nth-child(1) { background: #e6533f; }
+    .browser-dots i:nth-child(2) { background: #f3b648; }
+    .browser-dots i:nth-child(3) { background: #5aa75e; }
+
+    .portrait {
+      position: relative;
+      height: calc(100% - 21px);
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .intro-copy {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.35fr);
+      gap: clamp(28px, 4vw, 64px);
+      align-items: center;
+      position: relative;
+    }
+
+    .speech {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 28px 28px 28px 8px;
+      background: #f7f4ea;
+      color: var(--ink);
+      font-size: clamp(22px, 2vw, 33px);
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(23, 84, 120, 0.12);
+    }
+
+    .profile-word {
+      position: absolute;
+      right: 1.5%;
+      top: -28px;
+      margin: 0;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.42);
+      font-family: "Arial Black", "Bahnschrift", sans-serif;
+      font-size: clamp(82px, 10vw, 164px);
+      line-height: 0.8;
+      letter-spacing: -0.07em;
+      pointer-events: none;
+    }
+
+    .profile-summary {
+      position: relative;
+      z-index: 1;
+      padding-top: clamp(72px, 8vw, 124px);
+    }
+
+    .intro-copy p {
+      max-width: 590px;
+      margin: 28px 0 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: clamp(16px, 1.4vw, 21px);
+      line-height: 1.55;
+    }
+
+    .intro-copy h2 {
+      margin: 0;
+      font-size: clamp(32px, 4.2vw, 70px);
+      line-height: 0.92;
+      font-weight: 600;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.is-active {
+      display: block;
+    }
+
+    .work-tab-panel,
+    .process-tab-panel {
+      display: none;
+    }
+
+    .work-tab-panel.is-active,
+    .process-tab-panel.is-active {
+      display: block;
+    }
+
+    .service-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .service-list span {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 40px;
+      padding: 0 14px;
+      background: rgba(15, 94, 159, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .service-list span::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f7f4ea;
+    }
+
+    .profile-note {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: clamp(14px, 1.08vw, 17px);
+      line-height: 1.56;
+    }
+
+    .profile-note > div {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      padding-top: 18px;
+      border-top: 1px solid rgba(5, 73, 118, 0.58);
+    }
+
+    .profile-note .profile-index {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border-radius: 50%;
+      background: #0872bd;
+      color: #fff;
+      font-family: "Bahnschrift", sans-serif;
+      font-weight: 800;
+    }
+
+    .profile-note p {
+      max-width: none;
+      margin: 4px 0 0;
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    .profile-note strong,
+    .experience-title strong,
+    .education-item strong {
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tag-cloud span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 11px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(15, 94, 159, 0.18);
+      font-size: 12px;
+    }
+
+    .experience-title {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 16px;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .experience-title strong {
+      font-size: clamp(18px, 1.6vw, 24px);
+      line-height: 1.18;
+    }
+
+    .resume-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: clamp(13px, 1.05vw, 16px);
+      line-height: 1.54;
+    }
+
+    .resume-list li {
+      display: grid;
+      grid-template-columns: 10px 1fr;
+      gap: 10px;
+    }
+
+    .resume-list li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: #f7f4ea;
+    }
+
+    .education-stack {
+      display: grid;
+      gap: 13px;
+      margin-top: 20px;
+    }
+
+    .education-item {
+      display: grid;
+      gap: 4px;
+      padding: 13px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 94, 159, 0.24);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .contact-meta {
+      display: grid;
+      gap: 12px;
+      margin-top: 4px;
+      color: #3f4547;
+      font-size: clamp(14px, 1.1vw, 17px);
+      line-height: 1.55;
+    }
+
+    .contact-meta strong {
+      color: var(--blue-dark);
+    }
+
+    .approach h2,
+    .contact h2 {
+      margin: 0;
+      font-family: "Bahnschrift", "Microsoft YaHei UI", "Aptos Display", sans-serif;
+      font-size: clamp(56px, 6.4vw, 108px);
+      line-height: 0.92;
+      color: var(--blue-deep);
+      font-weight: 800;
+    }
+
+    .approach p {
+      width: min(520px, 100%);
+      margin: 96px 0 0;
+      color: #34363a;
+      font-size: clamp(16px, 1.25vw, 19px);
+      line-height: 1.52;
+    }
+
+    .method-card {
+      justify-self: end;
+      width: min(480px, 100%);
+      padding: 26px;
+      background: var(--cream-card);
+      border-radius: 7px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .method-card button {
+      display: grid;
+      grid-template-columns: 25px 1fr;
+      gap: 14px;
+      align-items: start;
+      min-height: 58px;
+      border: 0;
+      border-bottom: 1px solid rgba(36, 38, 45, 0.12);
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .method-card button:last-child {
+      border-bottom: 0;
+    }
+
+    .method-card button i {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #f4f1e6;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-style: normal;
+      margin-top: 1px;
+    }
+
+    .method-card button.is-active {
+      color: var(--blue-dark);
+    }
+
+    .method-title {
+      align-self: end;
+      justify-self: end;
+      margin-top: 18px;
+      font-family: "Bahnschrift", "Microsoft YaHei UI", "Aptos Display", sans-serif;
+      font-size: clamp(24px, 2.4vw, 42px);
+      font-weight: 800;
+    }
+
+    .metrics .panel-inner {
+      padding-top: clamp(32px, 5vw, 76px);
+      padding-bottom: clamp(48px, 6vw, 86px);
+    }
+
+    .outputs-header {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.72fr) minmax(320px, 1fr);
+      gap: clamp(24px, 5vw, 70px);
+      align-items: end;
+      margin-bottom: clamp(28px, 4vw, 48px);
+    }
+
+    .outputs-header h2 {
+      margin: 14px 0 0;
+      font-family: "Bahnschrift", "Microsoft YaHei UI", "Aptos Display", sans-serif;
+      font-size: clamp(46px, 5.8vw, 92px);
+      line-height: 0.94;
+      color: var(--blue-deep);
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .outputs-header p {
+      margin: 0;
+      max-width: 560px;
+      color: #3c4245;
+      font-size: clamp(15px, 1.18vw, 18px);
+      line-height: 1.58;
+    }
+
+    .outputs-board {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: minmax(210px, auto);
+      gap: clamp(14px, 1.8vw, 24px);
+    }
+
+    .output-tile {
+      position: relative;
+      overflow: hidden;
+      min-height: 230px;
+      padding: clamp(22px, 2.4vw, 34px);
+      border: 1px solid rgba(36, 38, 45, 0.1);
+      border-radius: 24px;
+      color: #20232a;
+      box-shadow: 0 18px 42px rgba(24, 34, 46, 0.12);
+      isolation: isolate;
+    }
+
+    .output-tile h3 {
+      position: relative;
+      z-index: 2;
+      max-width: 350px;
+      margin: 0;
+      font-family: "Source Serif Pro", "Noto Serif SC", "SimSun", serif;
+      font-size: clamp(24px, 2.3vw, 38px);
+      line-height: 1.04;
+      color: #1f2430;
+    }
+
+    .output-tile p {
+      position: relative;
+      z-index: 2;
+      max-width: 310px;
+      margin: 14px 0 0;
+      color: rgba(31, 36, 48, 0.78);
+      font-size: clamp(13px, 1vw, 15px);
+      line-height: 1.48;
+    }
+
+    .output-label {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      margin-bottom: 16px;
+      padding: 0 10px;
+      border: 1px solid rgba(31, 36, 48, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.42);
+      color: rgba(31, 36, 48, 0.72);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .output-prd {
+      grid-column: 1 / span 4;
+      grid-row: span 2;
+      min-height: 520px;
+      background: #c7b0ec;
+    }
+
+    .output-flow {
+      grid-column: 5 / span 7;
+      background: #ee5e91;
+    }
+
+    .output-rules {
+      grid-column: 5 / span 3;
+      background: #c9dc87;
+    }
+
+    .output-prototype {
+      grid-column: 8 / span 4;
+      background: #f3d464;
+    }
+
+    .output-sop {
+      grid-column: 1 / span 7;
+      background: #ef9867;
+    }
+
+    .output-review {
+      grid-column: 8 / span 4;
+      background: #abcfe0;
+    }
+
+    .output-card-stack {
+      position: absolute;
+      right: clamp(18px, 2vw, 32px);
+      bottom: 78px;
+      width: min(260px, 58%);
+      height: 235px;
+      z-index: 1;
+    }
+
+    .output-doc {
+      position: absolute;
+      width: 142px;
+      min-height: 196px;
+      padding: 16px 14px;
+      border: 1px solid rgba(36, 38, 45, 0.12);
+      background: #fffdf4;
+      box-shadow: 0 14px 28px rgba(36, 38, 45, 0.16);
+      transform: rotate(-9deg);
+    }
+
+    .output-doc:nth-child(2) {
+      right: 0;
+      top: 20px;
+      background: #e8f1f3;
+      transform: rotate(8deg);
+    }
+
+    .output-doc strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .output-doc span,
+    .output-doc i {
+      display: block;
+      height: 7px;
+      margin-top: 12px;
+      border-radius: 99px;
+      background: rgba(36, 38, 45, 0.14);
+    }
+
+    .output-doc i {
+      width: 62%;
+      margin-top: 7px;
+    }
+
+    .output-toolstrip {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 28px;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      min-height: 58px;
+      padding: 12px 16px;
+      border: 1px solid rgba(36, 38, 45, 0.1);
+      border-radius: 14px;
+      background: rgba(255, 253, 244, 0.88);
+      box-shadow: 0 14px 28px rgba(36, 38, 45, 0.12);
+    }
+
+    .output-toolstrip span {
+      display: grid;
+      place-items: center;
+      color: rgba(36, 38, 45, 0.66);
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .output-flow-map {
+      position: absolute;
+      top: 28px;
+      right: 24px;
+      z-index: 1;
+      width: min(360px, 48%);
+      height: 178px;
+      transform: rotate(8deg);
+    }
+
+    .flow-node {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      min-width: 106px;
+      min-height: 46px;
+      padding: 0 14px;
+      border: 1px solid rgba(36, 38, 45, 0.12);
+      border-radius: 14px;
+      background: #fffdf4;
+      box-shadow: 0 14px 24px rgba(36, 38, 45, 0.14);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .flow-node:nth-child(1) { left: 0; top: 68px; }
+    .flow-node:nth-child(2) { left: 118px; top: 18px; }
+    .flow-node:nth-child(3) { right: 0; top: 78px; }
+
+    .flow-link {
+      position: absolute;
+      height: 2px;
+      background: rgba(36, 38, 45, 0.36);
+      transform-origin: left center;
+    }
+
+    .flow-link.one {
+      left: 94px;
+      top: 78px;
+      width: 98px;
+      transform: rotate(-23deg);
+    }
+
+    .flow-link.two {
+      left: 216px;
+      top: 74px;
+      width: 94px;
+      transform: rotate(26deg);
+    }
+
+    .rule-table {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      width: min(210px, 54%);
+      padding: 13px;
+      border-radius: 16px;
+      background: #23252b;
+      color: #f7f4ea;
+      box-shadow: 0 14px 26px rgba(36, 38, 45, 0.18);
+    }
+
+    .rule-table span {
+      display: grid;
+      grid-template-columns: 1fr 44px;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(247, 244, 234, 0.12);
+      font-size: 11px;
+    }
+
+    .rule-table span:last-child {
+      border-bottom: 0;
+    }
+
+    .prototype-window {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      width: min(235px, 58%);
+      padding: 10px;
+      border: 1px solid rgba(36, 38, 45, 0.14);
+      border-radius: 18px;
+      background: rgba(255, 253, 244, 0.88);
+      box-shadow: 0 16px 30px rgba(36, 38, 45, 0.16);
+    }
+
+    .prototype-window header {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .prototype-window header i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(36, 38, 45, 0.24);
+    }
+
+    .prototype-window div {
+      height: 88px;
+      border-radius: 12px;
+      background:
+        linear-gradient(90deg, rgba(24, 114, 181, 0.26) 0 36%, transparent 36%),
+        repeating-linear-gradient(0deg, rgba(36, 38, 45, 0.18) 0 6px, transparent 6px 16px),
+        #fffdf4;
+    }
+
+    .sop-cards {
+      position: absolute;
+      top: 30px;
+      right: 26px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(86px, 1fr));
+      gap: 14px;
+      width: min(430px, 55%);
+      transform: rotate(-7deg);
+    }
+
+    .sop-cards span {
+      min-height: 88px;
+      padding: 13px;
+      border-radius: 15px;
+      background: #fffdf4;
+      box-shadow: 0 13px 26px rgba(36, 38, 45, 0.14);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.28;
+    }
+
+    .review-panel {
+      position: absolute;
+      right: 22px;
+      bottom: 0;
+      width: min(250px, 60%);
+      min-height: 178px;
+      padding: 16px;
+      border: 8px solid #22242b;
+      border-bottom: 0;
+      border-radius: 24px 24px 0 0;
+      background: #eef5f3;
+      box-shadow: 0 15px 28px rgba(36, 38, 45, 0.16);
+    }
+
+    .review-panel span {
+      display: block;
+      margin-bottom: 10px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: #fffdf4;
+      color: #24262d;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .work-panel .panel-inner,
+    .process-panel .panel-inner {
+      padding-top: 28px;
+      padding-bottom: 44px;
+    }
+
+    .work-stage,
+    .process-stage {
+      background: var(--blue);
+      min-height: 360px;
+      border-top: 48px solid var(--blue-dark);
+      position: relative;
+      padding: 32px clamp(22px, 5vw, 70px) 46px;
+    }
+
+    .work-stage::before,
+    .process-stage::before {
+      content: "SELECTED EXPERIENCE";
+      position: absolute;
+      left: clamp(22px, 5vw, 70px);
+      top: -35px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .work-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: clamp(18px, 2.4vw, 36px);
+      align-items: start;
+    }
+
+    .work-gallery.is-compact {
+      grid-template-columns: repeat(3, minmax(160px, 1fr));
+    }
+
+    .work-gallery.is-featured {
+      grid-template-columns: minmax(220px, 0.72fr) minmax(280px, 1.28fr);
+      align-items: stretch;
+    }
+
+    .work-card {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transform: translateY(0);
+      transition: transform 180ms ease;
+    }
+
+    .work-card:hover,
+    .work-card.is-active {
+      transform: translateY(-8px);
+    }
+
+    .mini-browser {
+      background: #f6f3e9;
+      border-radius: 6px 6px 2px 2px;
+      box-shadow: 0 14px 28px rgba(19, 82, 122, 0.22);
+      overflow: hidden;
+      aspect-ratio: 0.76;
+    }
+
+    .mini-toolbar {
+      display: flex;
+      gap: 4px;
+      padding: 8px;
+      background: #e7e7df;
+    }
+
+    .mini-toolbar i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .mini-toolbar i:nth-child(1) { background: #e6533f; }
+    .mini-toolbar i:nth-child(2) { background: #f3b648; }
+    .mini-toolbar i:nth-child(3) { background: #5aa75e; }
+
+    .thumb {
+      min-height: 180px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thumb.one {
+      background:
+        linear-gradient(25deg, rgba(0, 0, 0, 0.2), transparent 44%),
+        linear-gradient(150deg, #e85e3d 0 38%, #f5d76d 38% 58%, #313a47 58% 100%);
+    }
+
+    .thumb.two {
+      background:
+        radial-gradient(circle at 46% 34%, #2a2a2c 0 9%, transparent 9.4%),
+        radial-gradient(circle at 64% 42%, #f0b28b 0 10%, transparent 10.5%),
+        linear-gradient(130deg, #397994 0 38%, #eec8a8 38% 67%, #33405a 67% 100%);
+    }
+
+    .thumb.three {
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 10px, transparent 10px 26px),
+        linear-gradient(140deg, #f1ece0 0 36%, #bd744d 36% 54%, #36678a 54% 100%);
+    }
+
+    .thumb.four {
+      background:
+        radial-gradient(circle at 22% 42%, #f0b28b 0 8%, transparent 8.5%),
+        radial-gradient(circle at 52% 39%, #22252b 0 9%, transparent 9.3%),
+        radial-gradient(circle at 75% 45%, #f0b28b 0 8%, transparent 8.5%),
+        linear-gradient(130deg, #efc4a3 0 36%, #db704b 36% 57%, #2f4059 57% 100%);
+    }
+
+    .thumb::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      max-width: 80%;
+      padding: 7px 8px;
+      background: rgba(244, 241, 230, 0.88);
+      color: var(--ink);
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .gallery-caption {
+      margin: 26px 0 0;
+      color: #f7f4ea;
+      font-size: clamp(18px, 1.8vw, 28px);
+      line-height: 1.24;
+      min-height: 42px;
+    }
+
+    .project-feature {
+      display: grid;
+      align-content: center;
+      gap: 14px;
+      padding: clamp(22px, 3vw, 38px);
+      background: #f7f4ea;
+      color: var(--ink);
+      box-shadow: 0 14px 28px rgba(19, 82, 122, 0.18);
+    }
+
+    .project-feature h3 {
+      margin: 0;
+      color: var(--blue-dark);
+      font-size: clamp(24px, 2.6vw, 42px);
+      line-height: 1.02;
+    }
+
+    .project-feature p {
+      margin: 0;
+      color: #3c4245;
+      font-size: clamp(14px, 1.1vw, 17px);
+      line-height: 1.56;
+    }
+
+    .project-feature .detail-button {
+      justify-self: start;
+      margin-top: 6px;
+    }
+
+    .photo-panel {
+      background: #181b22;
+      color: #f7f4ea;
+    }
+
+    .photo-panel .folio-bar {
+      background: rgba(24, 27, 34, 0.94);
+      color: #f7f4ea;
+      border-bottom-color: rgba(247, 244, 234, 0.14);
+    }
+
+    .photo-entry {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: end;
+    }
+
+    .photo-copy {
+      display: grid;
+      gap: 18px;
+    }
+
+    .photo-copy .section-kicker {
+      color: rgba(247, 244, 234, 0.78);
+    }
+
+    .photo-copy h2 {
+      margin: 0;
+      font-family: "Bahnschrift", "Microsoft YaHei UI", "Aptos Display", sans-serif;
+      font-size: clamp(48px, 6vw, 104px);
+      line-height: 0.92;
+      color: #f7f4ea;
+    }
+
+    .photo-copy p {
+      width: min(520px, 100%);
+      margin: 0;
+      color: rgba(247, 244, 234, 0.78);
+      font-size: clamp(15px, 1.16vw, 18px);
+      line-height: 1.58;
+    }
+
+    .photo-copy .action-link.primary {
+      justify-self: start;
+      background: #f7f4ea;
+      color: #181b22;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 24px);
+    }
+
+    .photo-card {
+      display: grid;
+      gap: 12px;
+      color: #f7f4ea;
+    }
+
+    .photo-frame {
+      position: relative;
+      aspect-ratio: 0.78;
+      overflow: hidden;
+      background: #f7f4ea;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+    }
+
+    .photo-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(140deg, rgba(255, 255, 255, 0.3), transparent 38%),
+        var(--photo-art);
+    }
+
+    .photo-frame::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 7px 9px;
+      background: rgba(247, 244, 234, 0.88);
+      color: #181b22;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .photo-one {
+      --photo-art:
+        radial-gradient(circle at 24% 26%, #f1b78f 0 10%, transparent 10.5%),
+        linear-gradient(118deg, #1c2633 0 32%, #d86b4d 32% 49%, #f1d168 49% 62%, #111820 62% 100%);
+    }
+
+    .photo-two {
+      --photo-art:
+        radial-gradient(circle at 65% 32%, #111820 0 9%, transparent 9.5%),
+        linear-gradient(140deg, #f0c39c 0 30%, #2e6b84 30% 58%, #efe9d8 58% 100%);
+    }
+
+    .photo-three {
+      --photo-art:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 8px, transparent 8px 22px),
+        linear-gradient(132deg, #33465d 0 36%, #d06a4c 36% 54%, #f7f0dc 54% 100%);
+    }
+
+    .photo-card strong {
+      font-size: clamp(18px, 1.7vw, 26px);
+      line-height: 1.15;
+    }
+
+    .photo-card span {
+      color: rgba(247, 244, 234, 0.7);
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    .project-detail-panel {
+      display: none;
+      background: #f7f4ea;
+      color: var(--ink);
+    }
+
+    body.is-detail-view .page > section:not(.project-detail-panel) {
+      display: none;
+    }
+
+    body.is-detail-view .project-detail-panel {
+      display: block;
+      min-height: 100vh;
+    }
+
+    body.is-detail-view .side-rail {
+      display: none;
+    }
+
+    .project-detail-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .project-detail-intro {
+      position: sticky;
+      top: 72px;
+    }
+
+    .case-nav {
+      display: grid;
+      gap: 7px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(36, 38, 45, 0.15);
+    }
+
+    .case-nav button {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+      color: #686d70;
+      text-align: left;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .case-nav button span:first-child {
+      font-variant-numeric: tabular-nums;
+      color: #95999b;
+    }
+
+    .case-nav button:hover,
+    .case-nav button.is-active {
+      color: var(--blue-dark);
+    }
+
+    .case-nav button.is-active {
+      font-weight: 700;
+    }
+
+    .project-detail-panel .section-kicker {
+      color: var(--blue-dark);
+    }
+
+    .project-detail-title {
+      margin: 22px 0 0;
+      font-family: "Bahnschrift", "Microsoft YaHei UI", "Aptos Display", sans-serif;
+      font-size: clamp(42px, 5.3vw, 90px);
+      line-height: 0.96;
+      font-weight: 800;
+      color: var(--blue-deep);
+    }
+
+    .project-detail-meta {
+      display: grid;
+      gap: 10px;
+      margin-top: 28px;
+      color: #3c4245;
+      font-size: clamp(15px, 1.14vw, 18px);
+      line-height: 1.45;
+    }
+
+    .project-detail-meta span {
+      display: block;
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .detail-button {
+      min-height: 40px;
+      padding: 0 15px;
+      border: 1px solid rgba(36, 38, 45, 0.18);
+      background: #fffdf4;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .detail-button.primary {
+      background: var(--ink);
+      color: #f7f4ea;
+    }
+
+    .detail-button:disabled {
+      cursor: default;
+      opacity: 0.45;
+    }
+
+    .detail-status {
+      min-height: 18px;
+      margin-top: 12px;
+      color: var(--blue-dark);
+      font-size: 12px;
+    }
+
+    .project-detail-card {
+      display: grid;
+      gap: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .case-section {
+      min-height: min(680px, 82vh);
+      padding: clamp(30px, 5vw, 68px);
+      border: 1px solid rgba(36, 38, 45, 0.11);
+      background: #fffdf4;
+      scroll-margin-top: 28px;
+    }
+
+    .case-section + .case-section {
+      border-top: 0;
+    }
+
+    .case-section:nth-child(even) {
+      background: #edf6f8;
+    }
+
+    .case-eyebrow {
+      display: block;
+      margin-bottom: 20px;
+      color: var(--blue-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .case-section h3 {
+      max-width: 780px;
+      margin: 0;
+      color: var(--blue-deep);
+      font-size: clamp(30px, 4vw, 62px);
+      line-height: 1.03;
+    }
+
+    .case-section .project-summary {
+      max-width: 760px;
+      margin-top: 28px;
+    }
+
+    .case-section .detail-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 34px;
+      padding: 0;
+      list-style: none;
+      counter-reset: case-list;
+    }
+
+    .case-section .detail-list li {
+      position: relative;
+      padding: 18px 18px 18px 58px;
+      border-top: 1px solid rgba(36, 38, 45, 0.14);
+      counter-increment: case-list;
+      font-size: clamp(15px, 1.14vw, 18px);
+      line-height: 1.65;
+    }
+
+    .case-section .detail-list li::before {
+      content: counter(case-list, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 18px;
+      color: var(--blue-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .case-question {
+      display: flex;
+      min-height: 300px;
+      align-items: center;
+      margin-top: 34px;
+      padding: clamp(24px, 4vw, 50px);
+      border: 1px solid rgba(24, 114, 181, 0.2);
+      background: var(--blue-deep);
+      color: #f7f4ea;
+      font-size: clamp(24px, 3.3vw, 48px);
+      line-height: 1.15;
+    }
+
+    .case-media-slot {
+      min-height: clamp(220px, 36vw, 520px);
+      margin-top: 34px;
+      border: 1px dashed rgba(36, 38, 45, 0.2);
+      background: rgba(255, 255, 255, 0.32);
+      overflow: hidden;
+    }
+
+    figure.case-media-slot {
+      margin-right: 0;
+      margin-bottom: 0;
+      margin-left: 0;
+    }
+
+    .case-media-slot.has-asset {
+      min-height: 0;
+      border-style: solid;
+      background: transparent;
+    }
+
+    .case-media-slot .asset-image {
+      height: auto;
+      object-fit: cover;
+    }
+
+    .case-project-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .case-project-switcher button {
+      min-height: 70px;
+      padding: 14px 16px;
+      border: 1px solid rgba(36, 38, 45, 0.16);
+      background: #fffdf4;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .case-project-switcher button:last-child {
+      text-align: right;
+    }
+
+    /* Project case studies use the full canvas: overview first, content below. */
+    .project-detail-layout {
+      display: block;
+      padding-top: clamp(30px, 4vw, 56px);
+    }
+
+    .project-detail-intro {
+      position: static;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr);
+      column-gap: clamp(32px, 6vw, 88px);
+      align-items: end;
+    }
+
+    .project-detail-intro .section-kicker,
+    .project-detail-intro .project-detail-title {
+      grid-column: 1;
+    }
+
+    .project-detail-title {
+      max-width: 980px;
+      font-size: clamp(46px, 6.4vw, 104px);
+    }
+
+    .project-detail-meta,
+    .project-detail-intro .detail-actions,
+    .project-detail-intro .detail-status {
+      grid-column: 2;
+    }
+
+    .project-detail-meta {
+      grid-row: 1 / span 2;
+      align-self: end;
+      margin-top: 0;
+    }
+
+    .project-detail-intro .detail-actions {
+      align-self: start;
+    }
+
+    .case-nav {
+      position: sticky;
+      z-index: 12;
+      top: 42px;
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(6, minmax(130px, 1fr));
+      gap: 0;
+      margin: clamp(26px, 4vw, 48px) clamp(-72px, -5vw, -28px) 0;
+      padding: 0 clamp(28px, 5vw, 72px);
+      border-top: 1px solid rgba(36, 38, 45, 0.14);
+      border-bottom: 1px solid rgba(36, 38, 45, 0.14);
+      background: rgba(247, 244, 234, 0.96);
+      backdrop-filter: blur(12px);
+    }
+
+    .case-nav button {
+      grid-template-columns: auto 1fr;
+      min-height: 58px;
+      padding: 10px 12px;
+      border-right: 1px solid rgba(36, 38, 45, 0.1);
+    }
+
+    .case-nav button:first-child {
+      border-left: 1px solid rgba(36, 38, 45, 0.1);
+    }
+
+    .case-nav button.is-active {
+      background: rgba(55, 170, 220, 0.1);
+      box-shadow: inset 0 -3px 0 var(--blue-dark);
+    }
+
+    .project-detail-card {
+      margin-top: clamp(30px, 4vw, 58px);
+    }
+
+    .case-section {
+      width: min(1160px, 100%);
+      min-height: min(700px, 82vh);
+      margin: 0 auto;
+      padding: clamp(38px, 6vw, 82px);
+    }
+
+    .project-summary {
+      margin: 0;
+      font-size: clamp(17px, 1.32vw, 22px);
+      line-height: 1.58;
+      color: #303438;
+    }
+
+    .detail-section-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .detail-block {
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      min-height: 230px;
+      padding: 18px;
+      border: 1px solid rgba(36, 38, 45, 0.1);
+      background: #f4f1e6;
+    }
+
+    .detail-block h3 {
+      margin: 0;
+      color: var(--blue-dark);
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #3c4245;
+      font-size: 14px;
+      line-height: 1.58;
+    }
+
+    .detail-list li + li {
+      margin-top: 8px;
+    }
+
+    .detail-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .detail-tags span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 31px;
+      padding: 0 11px;
+      border: 1px solid rgba(24, 114, 181, 0.24);
+      background: rgba(55, 170, 220, 0.12);
+      color: var(--blue-dark);
+      font-size: 12px;
+    }
+
+    .project-detail-panel.is-editing [data-editable] {
+      outline: 1px dashed rgba(15, 94, 159, 0.45);
+      outline-offset: 4px;
+      background: rgba(55, 170, 220, 0.08);
+    }
+
+    .project-detail-panel [contenteditable="true"]:focus {
+      outline: 2px solid rgba(15, 94, 159, 0.72);
+      outline-offset: 5px;
+      background: #fff;
+    }
+
+    .process-stage::before {
+      content: "WORK PROCESS";
+    }
+
+    .capability-stage::before {
+      content: "CAPABILITY MAP";
+    }
+
+    .process-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: clamp(18px, 3vw, 48px);
+      align-items: start;
+    }
+
+    .process-item {
+      border: 0;
+      background: transparent;
+      color: #f7f4ea;
+      text-align: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .process-icon {
+      width: min(142px, 14vw);
+      min-width: 104px;
+      aspect-ratio: 1;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--fog);
+      color: var(--ink);
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .process-item:hover .process-icon,
+    .process-item.is-active .process-icon {
+      transform: translateY(-7px);
+      background: #f7f4ea;
+    }
+
+    .line-icon {
+      width: 48px;
+      height: 48px;
+      position: relative;
+    }
+
+    .icon-search::before,
+    .icon-plan::before,
+    .icon-execute::before,
+    .icon-optimize::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 3px solid currentColor;
+    }
+
+    .icon-search::before {
+      border-radius: 50%;
+      transform: translate(-5px, -5px);
+    }
+
+    .icon-search::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 3px;
+      background: currentColor;
+      right: 4px;
+      bottom: 8px;
+      transform: rotate(-42deg);
+      transform-origin: center;
+    }
+
+    .icon-plan::before {
+      border-radius: 6px;
+    }
+
+    .icon-plan::after {
+      content: "";
+      position: absolute;
+      left: 17px;
+      top: 16px;
+      width: 14px;
+      height: 14px;
+      border: 3px solid currentColor;
+      border-radius: 50%;
+      box-shadow: -12px 15px 0 -5px currentColor, 12px 15px 0 -5px currentColor;
+    }
+
+    .icon-execute::before {
+      border-radius: 50%;
+      clip-path: polygon(50% 0, 100% 0, 100% 100%, 0 100%, 0 50%);
+    }
+
+    .icon-execute::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 17px;
+      width: 22px;
+      height: 14px;
+      border: 3px solid currentColor;
+      border-top: 0;
+      transform: rotate(-18deg);
+    }
+
+    .icon-optimize::before {
+      border: 0;
+      inset: auto 8px 9px 8px;
+      height: 27px;
+      background:
+        linear-gradient(currentColor, currentColor) 2px 18px / 6px 9px no-repeat,
+        linear-gradient(currentColor, currentColor) 15px 10px / 6px 17px no-repeat,
+        linear-gradient(currentColor, currentColor) 28px 2px / 6px 25px no-repeat;
+    }
+
+    .icon-optimize::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 7px;
+      bottom: 8px;
+      height: 3px;
+      background: currentColor;
+    }
+
+    .process-item strong {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(18px, 1.7vw, 26px);
+      margin-bottom: 12px;
+    }
+
+    .process-item p {
+      margin: 0 auto;
+      max-width: 210px;
+      color: #f7f4ea;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .process-detail {
+      margin-top: 32px;
+      min-height: 60px;
+      color: #f7f4ea;
+      font-size: clamp(18px, 1.6vw, 24px);
+      line-height: 1.38;
+      max-width: 790px;
+    }
+
+    .contact .split {
+      align-items: end;
+    }
+
+    .contact h2 {
+      font-size: clamp(74px, 9vw, 160px);
+      line-height: 0.8;
+    }
+
+    .contact-lead {
+      justify-self: end;
+      width: min(460px, 100%);
+      display: grid;
+      gap: 28px;
+      justify-items: start;
+    }
+
+    .contact-lead h3 {
+      margin: 0;
+      font-family: "Bahnschrift", "Microsoft YaHei UI", "Aptos Display", sans-serif;
+      font-size: clamp(19px, 2vw, 32px);
+      line-height: 1.08;
+      text-transform: none;
+      max-width: 350px;
+    }
+
+    .contact-card {
+      position: static;
+      transform: none;
+      width: min(300px, 100%);
+      padding: 18px;
+    }
+
+    .contact-card header {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(244, 241, 230, 0.15);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      border-bottom: 1px solid rgba(244, 241, 230, 0.09);
+      color: rgba(244, 241, 230, 0.86);
+      font-size: 13px;
+    }
+
+    button.contact-row {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid rgba(244, 241, 230, 0.09);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .contact-row:last-child {
+      border-bottom: 0;
+    }
+
+    .copy-status {
+      min-height: 18px;
+      color: var(--moss);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .contact.contact-collage {
+      min-height: min(900px, 100vh);
+      background:
+        linear-gradient(rgba(25, 105, 171, 0.11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(25, 105, 171, 0.11) 1px, transparent 1px),
+        url("assets/extracted/paper-texture-tile.png") repeat,
+        #f7f4ec;
+      background-size: 58px 58px, 58px 58px, auto, auto;
+    }
+
+    .contact-collage .folio-bar {
+      background: rgba(247, 244, 236, 0.9);
+      backdrop-filter: blur(8px);
+    }
+
+    .contact-collage-layout {
+      min-height: 720px;
+      display: grid;
+      grid-template-columns: minmax(330px, 0.78fr) minmax(620px, 1.22fr);
+      gap: clamp(30px, 4vw, 72px);
+      align-items: center;
+      padding-top: clamp(42px, 5vw, 76px);
+      padding-bottom: clamp(42px, 5vw, 70px);
+    }
+
+    .contact-collage-copy {
+      position: relative;
+      z-index: 3;
+      align-self: center;
+    }
+
+    .contact-collage-copy .section-kicker {
+      color: var(--blue-dark);
+      margin-bottom: 22px;
+    }
+
+    .contact-collage-copy h2 {
+      max-width: 620px;
+      font-size: clamp(58px, 6.6vw, 112px);
+      line-height: 0.85;
+      letter-spacing: -0.055em;
+      color: var(--ink);
+    }
+
+    .contact-collage-copy h2 span {
+      display: block;
+      color: #0988ee;
+    }
+
+    .contact-value {
+      max-width: 520px;
+      margin: 30px 0 0;
+      color: #31363b;
+      font-size: clamp(16px, 1.35vw, 20px);
+      line-height: 1.58;
+    }
+
+    .contact-signal-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .contact-signal-row span {
+      padding: 7px 10px;
+      border: 1px solid rgba(36, 38, 45, 0.38);
+      background: rgba(247, 244, 236, 0.76);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .contact-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 28px;
+      max-width: 430px;
+    }
+
+    .contact-resource-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .contact-resource-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--ink);
+      background: rgba(247, 244, 236, 0.82);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .contact-resource-link[aria-disabled="true"] {
+      border-color: rgba(36, 38, 45, 0.32);
+      color: rgba(36, 38, 45, 0.5);
+      cursor: not-allowed;
+    }
+
+    .contact-action {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--ink);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .contact-action.primary {
+      grid-template-columns: 1fr 58px;
+      gap: 0;
+      min-height: 58px;
+      padding: 0;
+      overflow: hidden;
+      background: var(--ink);
+      color: #f7f4ec;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .contact-action.primary .cta-label {
+      padding: 0 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .contact-action.primary .cta-arrow {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      border-left: 1px solid var(--ink);
+      background: #c7f000;
+      color: var(--ink);
+      font-size: 22px;
+    }
+
+    .contact-action .contact-icon {
+      border-color: currentColor;
+    }
+
+    .contact-proof {
+      max-width: 530px;
+      margin-top: 22px;
+      color: #555b60;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .contact-collage-stage {
+      position: relative;
+      min-height: 650px;
+      isolation: isolate;
+    }
+
+    .collage-core,
+    .collage-piece {
+      position: absolute;
+      display: block;
+      object-fit: contain;
+      filter: none;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .collage-core { width: 94%; left: 3%; top: 8%; z-index: 3; }
+
+    .collage-caption {
+      position: absolute;
+      z-index: 8;
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 11px;
+      border: 2px solid var(--ink);
+      background: #f7f4ec;
+      color: var(--ink);
+      box-shadow: none;
+      font-size: clamp(12px, 1vw, 15px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transform: rotate(-3deg);
+    }
+
+    .collage-caption.cap-one { left: 5%; top: 2%; }
+    .collage-caption.cap-two { right: 1%; top: 48%; transform: rotate(2deg); }
+    .collage-caption.cap-three { left: 8%; bottom: 2%; transform: rotate(1deg); }
+
+    @media (max-width: 1080px) {
+      .contact-collage-layout {
+        grid-template-columns: minmax(290px, 0.86fr) minmax(460px, 1.14fr);
+      }
+
+      .contact-collage-stage { min-height: 540px; }
+    }
+
+    @media (max-width: 820px) {
+      .contact.contact-collage { background-size: 42px 42px, 42px 42px, auto, auto; }
+      .contact-collage-layout { grid-template-columns: 1fr; min-height: auto; }
+      .contact-collage-stage { min-height: 500px; order: -1; }
+      .contact-collage-copy h2 { font-size: clamp(58px, 16vw, 92px); }
+      .contact-proof { margin-bottom: 10px; }
+    }
+
+    @media (max-width: 520px) {
+      .contact-collage-stage { min-height: 350px; margin-inline: -10px; }
+      .collage-core { width: 96%; left: 2%; }
+      .collage-caption { min-height: 28px; font-size: 10px; box-shadow: none; }
+      .contact-signal-row span { font-size: 11px; }
+    }
+
+    .side-rail {
+      position: fixed;
+      z-index: 40;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+    }
+
+    .index-label {
+      margin-bottom: 2px;
+      color: var(--blue-dark);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      writing-mode: vertical-rl;
+    }
+
+    .index-line {
+      width: 1px;
+      height: 42px;
+      margin: 3px 0;
+      background: rgba(36, 38, 45, 0.45);
+    }
+
+    .index-number {
+      margin-bottom: 5px;
+      color: var(--blue-dark);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .rail-dot {
+      width: 12px;
+      height: 12px;
+      border: 1px solid rgba(36, 38, 45, 0.55);
+      background: rgba(244, 241, 230, 0.72);
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .rail-dot.is-active {
+      background: var(--ink);
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 560ms ease, transform 560ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal,
+      .work-card,
+      .process-icon {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .hero {
+        min-height: 650px;
+      }
+
+      .folder-stage {
+        width: min(680px, 78vw);
+        height: 370px;
+      }
+
+      .edition-card {
+        top: 264px;
+        width: 270px;
+      }
+
+      .strategy-card {
+        top: 404px;
+        width: 300px;
+      }
+
+      .nameplate {
+        top: 262px;
+        right: 42px;
+      }
+
+      .hero-tagline {
+        bottom: 86px;
+      }
+
+      .work-gallery,
+      .work-gallery.is-compact,
+      .work-gallery.is-featured,
+      .process-list {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+      }
+
+      .photo-entry {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-section-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .outputs-board {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .output-prd {
+        grid-column: 1 / span 3;
+        grid-row: 1 / span 2;
+        min-height: 470px;
+      }
+
+      .output-flow {
+        grid-column: 4 / span 3;
+        grid-row: 1;
+      }
+
+      .output-rules {
+        grid-column: 4 / span 3;
+        grid-row: 2;
+      }
+
+      .output-prototype {
+        grid-column: 1 / span 3;
+        grid-row: 3;
+      }
+
+      .output-sop {
+        grid-column: 4 / span 3;
+        grid-row: 3;
+      }
+
+      .output-review {
+        grid-column: 1 / span 6;
+        grid-row: 4;
+      }
+
+      .output-flow-map,
+      .sop-cards {
+        width: min(320px, 58%);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .page {
+        background: var(--paper);
+      }
+
+      .top-line {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 10px 12px;
+      }
+
+      .top-line span {
+        display: none;
+      }
+
+      .top-line nav {
+        justify-self: stretch;
+        overflow-x: auto;
+      }
+
+      .nav-pill {
+        flex: 0 0 auto;
+      }
+
+      .folio-bar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .folio-bar span:nth-child(2) {
+        display: none;
+      }
+
+      .hero {
+        min-height: 790px;
+        padding-top: 52px;
+      }
+
+      .hero-title {
+        white-space: normal;
+        font-size: clamp(66px, 18vw, 110px);
+      }
+
+      .folder-stage {
+        width: 94vw;
+        height: 360px;
+        bottom: 190px;
+      }
+
+      .folder-front {
+        top: 112px;
+      }
+
+      .edition-card {
+        left: 18px;
+        top: 300px;
+        width: 230px;
+        min-width: 0;
+      }
+
+      .strategy-card {
+        right: 16px;
+        top: auto;
+        bottom: 118px;
+        width: 265px;
+        min-width: 0;
+      }
+
+      .nameplate {
+        top: 244px;
+        right: 22px;
+        width: 165px;
+      }
+
+      .nameplate strong {
+        font-size: 34px;
+      }
+
+      .nameplate span {
+        font-size: 14px;
+      }
+
+      .hero-scope-tags {
+        display: none;
+      }
+
+      .hero-seal,
+      .hero-sparkle {
+        display: none;
+      }
+
+      .hero-tagline {
+        left: 20px;
+        bottom: 78px;
+        width: 220px;
+      }
+
+      .hero-actions {
+        left: 20px;
+        right: auto;
+        bottom: 20px;
+      }
+
+      .hero-badge {
+        left: auto;
+        right: 28px;
+        bottom: 220px;
+        width: 56px;
+        height: 56px;
+        font-size: 12px;
+      }
+
+      .split,
+      .intro-copy,
+      .project-detail-layout,
+      .photo-entry {
+        grid-template-columns: 1fr;
+      }
+
+      .project-detail-intro {
+        position: static;
+        display: block;
+      }
+
+      .case-nav {
+        display: flex;
+        overflow-x: auto;
+        margin-right: clamp(-72px, -5vw, -28px);
+        margin-left: clamp(-72px, -5vw, -28px);
+        padding: 0 clamp(28px, 5vw, 72px);
+        scrollbar-width: none;
+      }
+
+      .case-nav button {
+        flex: 0 0 auto;
+        min-width: 142px;
+      }
+
+      .project-detail-meta,
+      .project-detail-intro .detail-actions,
+      .project-detail-intro .detail-status {
+        margin-top: 20px;
+      }
+
+      .method-card,
+      .contact-lead {
+        justify-self: start;
+      }
+
+      .approach p {
+        margin-top: 34px;
+      }
+
+      .outputs-header {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .outputs-board {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+      }
+
+      .output-prd,
+      .output-flow,
+      .output-rules,
+      .output-prototype,
+      .output-sop,
+      .output-review {
+        grid-column: 1;
+        grid-row: auto;
+      }
+
+      .output-tile {
+        min-height: 320px;
+        border-radius: 20px;
+      }
+
+      .output-prd {
+        min-height: 475px;
+      }
+
+      .output-card-stack {
+        right: 18px;
+        bottom: 82px;
+        width: min(270px, 70%);
+      }
+
+      .output-flow-map,
+      .sop-cards {
+        left: 7%;
+        right: auto;
+        top: auto;
+        bottom: 24px;
+        width: 86%;
+        transform: none;
+      }
+
+      .folder-art {
+        filter: none;
+      }
+
+      .rule-table,
+      .prototype-window,
+      .review-panel {
+        width: min(250px, 66%);
+      }
+
+      .work-gallery,
+      .work-gallery.is-compact,
+      .work-gallery.is-featured,
+      .process-list,
+      .photo-grid,
+      .detail-section-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .thumb {
+        min-height: 230px;
+      }
+
+      .process-icon {
+        width: 128px;
+      }
+
+      .side-rail {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        width: 100vw;
+        max-width: 100vw;
+        overflow-x: hidden;
+      }
+
+      .panel-inner {
+        padding: 24px 18px 40px;
+      }
+
+      .tab-strip {
+        min-height: 82px;
+        padding: 0 12px;
+        gap: 0;
+      }
+
+      .tab-strip::before {
+        height: 46px;
+        border-radius: 0 14px 0 0;
+      }
+
+      .tab-strip::after {
+        display: none;
+      }
+
+      .tab-button {
+        min-width: 0;
+        flex: 1;
+        margin-right: -10px;
+        clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 100%, 0 100%);
+        min-height: 54px;
+        padding: 0 18px 0 14px;
+        font-size: 12px;
+      }
+
+      .tab-button.is-active {
+        min-height: 70px;
+        transform: none;
+      }
+
+      .tab-button::after {
+        margin-left: 8px;
+        font-size: 16px;
+      }
+
+      .browser-card {
+        padding: 18px;
+      }
+
+      .profile-word {
+        position: static;
+        margin-bottom: -18px;
+        font-size: clamp(60px, 20vw, 96px);
+      }
+
+      .profile-summary {
+        padding-top: 14px;
+      }
+
+      .profile-note > div {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .profile-note .profile-index {
+        width: 38px;
+        height: 38px;
+        font-size: 12px;
+      }
+
+      .edition-card {
+        transform: rotate(4deg);
+      }
+
+      .strategy-card {
+        left: 142px;
+        right: auto;
+        bottom: 188px;
+        width: 230px;
+        min-width: 0;
+        transform: rotate(-4deg);
+      }
+
+      .strategy-card button {
+        grid-template-columns: 24px minmax(0, 1fr) 16px;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .nameplate {
+        left: 218px;
+        right: auto;
+        width: 148px;
+      }
+
+      .nameplate strong {
+        font-size: 30px;
+      }
+
+      .nameplate span {
+        font-size: 12px;
+      }
+
+      .contact h2 {
+        font-size: clamp(64px, 24vw, 100px);
+      }
+    }
+
+    @media (max-width: 360px) {
+      .strategy-card {
+        left: 112px;
+        width: 218px;
+      }
+
+      .nameplate {
+        left: 170px;
+        width: 132px;
+      }
+
+      .nameplate strong {
+        font-size: 26px;
+      }
+    }
+
+    /* Reference-locked cover: coordinates are proportional to the 1643 × 958 artwork. */
+    @media (min-width: 1101px) {
+      body {
+        zoom: 0.8;
+      }
+
+      .top-line {
+        height: 66px;
+        min-height: 66px;
+        padding: 0 34px;
+        border-bottom-color: rgba(21, 28, 37, 0.62);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .top-line > span:nth-child(2) {
+        justify-self: center;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+      }
+
+      .top-line nav {
+        gap: 21px;
+      }
+
+      .nav-pill {
+        position: relative;
+        min-height: 42px;
+        padding: 0 9px;
+        border: 0;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .nav-pill:hover,
+      .nav-pill.is-active {
+        border: 0;
+        background: transparent;
+        color: var(--blue-dark);
+      }
+
+      .nav-pill.is-active::before {
+        content: "";
+        position: absolute;
+        left: -5px;
+        top: 50%;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--blue-dark);
+        transform: translateY(-50%);
+      }
+
+      .hero {
+        min-height: 826px;
+        height: 826px;
+        padding: 89px 0 0;
+      }
+
+      .hero-title {
+        margin-left: 4.4%;
+        font-family: "Arial Black", "Arial", "Microsoft YaHei UI", sans-serif;
+        font-size: clamp(220px, 18.2vw, 302px);
+        line-height: 0.98;
+        font-weight: 900;
+        letter-spacing: -0.07em;
+        color: #171e27;
+      }
+
+      .folder-stage {
+        left: 28.36%;
+        bottom: -40px;
+        width: 48.33%;
+        height: 498px;
+        min-height: 0;
+        transform: none;
+      }
+
+      .folder-tab {
+        left: 5.7%;
+        top: 0;
+        width: 41.7%;
+        height: 148px;
+        border-radius: 28px 28px 0 0;
+        background: #1e78b7;
+        box-shadow: none;
+      }
+
+      .folder-handle {
+        inset: 52px 8.7% auto 47.2%;
+        height: 111px;
+        border-width: 25px;
+        border-color: #1e78b7;
+        border-left: 0;
+        border-bottom: 0;
+        border-radius: 0 28px 0 0;
+      }
+
+      .folder-front {
+        inset: 148px 0 0;
+        border-radius: 30px 30px 0 0;
+        background: #3aa7d8;
+        box-shadow: none;
+      }
+
+      .edition-card {
+        left: 17.41%;
+        top: 428px;
+        width: 304px;
+        min-width: 0;
+        padding: 28px 31px 20px;
+        border-radius: 16px;
+        background: #171f29;
+        box-shadow: 0 23px 34px rgba(23, 31, 41, 0.22);
+      }
+
+      .edition-card > p {
+        font-size: 18px;
+      }
+
+      .card-rule {
+        margin: 18px 0 15px;
+      }
+
+      .strategy-card {
+        right: 10.65%;
+        top: 555px;
+        width: 360px;
+        min-width: 0;
+        padding: 22px 35px;
+        border-radius: 16px;
+        background: #171f29;
+        box-shadow: 0 23px 35px rgba(23, 31, 41, 0.22);
+      }
+
+      .strategy-card button {
+        min-height: 47px;
+        grid-template-columns: 26px 1fr 18px;
+        font-size: 15px;
+      }
+
+      .nameplate {
+        top: 230px;
+        right: 3.5%;
+        width: 313px;
+      }
+
+      .nameplate strong {
+        font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+        font-size: 57px;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #171e27;
+      }
+
+      .nameplate span {
+        margin-top: 18px;
+        max-width: 280px;
+        font-size: 22px;
+        line-height: 1.48;
+      }
+
+      .hero-scope-tags {
+        gap: 18px;
+        margin-top: 17px;
+        padding-top: 17px;
+      }
+
+      .hero-scope-tags i {
+        min-height: 33px;
+        padding: 0 18px;
+        font-size: 13px;
+      }
+
+      .hero-seal {
+        top: 126px;
+        right: 25.3%;
+        width: 100px;
+        height: 100px;
+        transform: rotate(-9deg);
+      }
+
+      .hero-seal::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 7px;
+        border-radius: 50%;
+        background: #f4f1e9;
+      }
+
+      .hero-sparkle {
+        top: 319px;
+        right: 5.45%;
+        font-size: 36px;
+      }
+
+      .hero-tagline {
+        left: 5.62%;
+        top: 622px;
+        bottom: auto;
+        width: 329px;
+        padding-top: 17px;
+        padding-bottom: 43px;
+        border-top-color: rgba(23, 30, 39, 0.68);
+        background: linear-gradient(var(--blue-dark), var(--blue-dark)) left bottom / 36px 3px no-repeat;
+        font-size: 27px;
+        line-height: 1.28;
+        letter-spacing: 0.01em;
+      }
+
+      .hero-tagline::before {
+        top: -36px;
+        content: "MY MISSION   ↗";
+        font-size: 12px;
+      }
+
+      .hero-badge {
+        left: 60.1%;
+        bottom: 17px;
+        width: 78px;
+        height: 78px;
+        font-size: 18px;
+        background: #b8f400;
+      }
+
+      .side-rail {
+        right: 30px;
+        top: 63.5%;
+        transform: none;
+      }
+
+      #about > .folio-bar {
+        height: 66px;
+        min-height: 66px;
+        padding: 0 31px;
+        border-top: 1px solid rgba(23, 30, 39, 0.55);
+        font-size: 13px;
+      }
+    }
+  </style>
 </head>
 <body>
-
-    <nav class="navbar">
-        <div class="logo">Wanjin.Wu</div>
-        <ul class="nav-links">
-            <li><a href="#home">关于我</a></li>
-            <li><a href="#product-works">产品与服务设计</a></li> <li><a href="#tech-works">数字创意与技术</a></li> <li><a href="#experience">经历与教育</a></li>
-        </ul>
+  <div class="top-line" aria-label="Portfolio navigation">
+    <span>Portfolio</span>
+    <span>AI Product Manager</span>
+    <nav>
+      <a class="nav-pill is-active" href="#cover">首页</a>
+      <a class="nav-pill" href="#about">关于我</a>
+      <a class="nav-pill" href="#work">经历与项目</a>
+      <a class="nav-pill" href="#approach">成长路径</a>
+      <a class="nav-pill" href="#metrics">能力证据</a>
+      <a class="nav-pill" href="#photography">生活侧面</a>
+      <a class="nav-pill" href="#contact">联系</a>
     </nav>
+  </div>
 
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <img src="assets/avatar.jpg" alt="吴琬晶" class="profile-img">
-            <h1>你好，我是 吴琬晶</h1>
-            <h2>产品经理 | 服务设计师 | 数字媒体技术背景</h2>
-            <p>
-                硕士毕业于格拉斯哥大学(QS78)服务设计专业，本科数字媒体技术专业排名第一(1/76)。<br>
-                我擅长将深度的用户洞察转化为从0到1的系统化解决方案，<br>
-                同时拥有 C/Python 编程背景，能高效连接设计思维与技术落地。
-            </p>
-            <div class="social-links">
-                <a href="mailto:a742058032@163.com"><i class="fas fa-envelope"></i> 邮箱</a>
-                <a href="#"><i class="fab fa-weixin"></i> 微信: 19113588879</a>
-                </div>
+  <div class="side-rail" aria-label="Section shortcuts">
+    <span class="index-label" aria-hidden="true">INDEX</span>
+    <span class="index-line" aria-hidden="true"></span>
+    <span class="index-number" id="indexNumber" aria-hidden="true">01</span>
+    <a class="rail-dot is-active" href="#cover" aria-label="首页"></a>
+    <a class="rail-dot" href="#about" aria-label="关于我"></a>
+    <a class="rail-dot" href="#work" aria-label="经历与项目"></a>
+    <a class="rail-dot" href="#approach" aria-label="成长路径"></a>
+    <a class="rail-dot" href="#process" aria-label="工作方式"></a>
+    <a class="rail-dot" href="#metrics" aria-label="能力证据"></a>
+    <a class="rail-dot" href="#photography" aria-label="生活侧面"></a>
+    <a class="rail-dot" href="#contact" aria-label="联系"></a>
+  </div>
+
+  <main class="page">
+    <section class="hero" id="cover" data-section>
+      <h1 class="hero-title reveal">Portfolio</h1>
+      <div class="hero-seal" aria-hidden="true">
+        <div class="seal-fallback asset-fallback">
+          <span style="--i:0">P</span><span style="--i:1">R</span><span style="--i:2">O</span><span style="--i:3">D</span>
+          <span style="--i:4">U</span><span style="--i:5">C</span><span style="--i:6">T</span><span style="--i:7">·</span>
+          <span style="--i:8">A</span><span style="--i:9">I</span><span style="--i:10">·</span><span style="--i:11">U</span>
+          <span style="--i:12">X</span><span style="--i:13">·</span><span style="--i:14">D</span><span style="--i:15">E</span>
+          <span style="--i:16">S</span><span style="--i:17">I</span><span style="--i:18">G</span><span style="--i:19">N</span>
+          <span style="--i:20">·</span><span style="--i:21">A</span><span style="--i:22">I</span><span style="--i:23">·</span>
+          <b>✦</b>
         </div>
+        <img class="asset-image" data-asset-image src="assets/extracted/portfolio-seal.svg" alt="">
+      </div>
+      <div class="hero-sparkle" aria-hidden="true">
+        <span class="asset-fallback">✦</span>
+        <img class="asset-image" data-asset-image src="assets/portfolio/hero/illustration/sparkle.png" alt="">
+      </div>
+
+      <div class="folder-stage" aria-hidden="true">
+        <img class="folder-art" src="assets/extracted/portfolio-folder.svg" alt="">
+      </div>
+      <div class="hero-badge" aria-hidden="true">AI<br>×<br>UX</div>
+
+      <article class="edition-card reveal">
+        <p>2026 Portfolio</p>
+        <div class="card-rule"></div>
+        <div class="card-mini-row">
+          <span class="tiny-icons"><i>AI</i><i>PM</i></span>
+          <span class="send-dot">></span>
+        </div>
+      </article>
+
+      <div class="nameplate reveal">
+        <strong>吴琬晶</strong>
+        <span>AI 应用产品 /<br>用户体验与机制设计</span>
+        <div class="hero-scope-tags" aria-label="专业方向">
+          <i>AI</i><i>产品</i><i>UX & 机制设计</i>
+        </div>
+      </div>
+
+      <article class="strategy-card reveal" aria-label="Portfolio focus">
+        <button class="is-selected" type="button"><span class="mark">▶</span><span>AI 应用产品</span><span>●</span></button>
+        <button type="button"><span class="mark">○</span><span>端业流程与机制设计</span><span></span></button>
+        <button type="button"><span class="mark">◍</span><span>体验与机制设计</span><span></span></button>
+      </article>
+
+      <p class="hero-tagline reveal">把 AI 能力翻译成可执行的产品机制、审核流程与<br>用户体验。</p>
+
+      <div class="hero-actions reveal">
+        <a class="action-link primary" href="#work">查看经历</a>
+        <a class="action-link" href="#contact">联系方式</a>
+      </div>
     </section>
 
-    <section id="product-works" class="section-container">
-        <h2 class="section-title">精选产品与服务设计</h2>
-        <p class="section-subtitle">从用户痛点洞察到商业价值验证的完整案例</p>
-        <div class="gallery-grid">
-            
-            <div class="card" onclick="openLightbox('product', 0)">
-                <div class="card-img-wrapper">
-                    <img src="images/01.png" alt="Shared Sense">
-                </div>
-                <div class="card-info">
-                    <h3>Shared Sense 共享空间引导系统</h3>
-                    <p>0-1产品设计 | 降低合租焦虑45% | 获2025试点计划采纳</p>
-                </div>
+    <section class="panel blue-band" id="about" data-section>
+      <div class="folio-bar">
+        <span>Portfolio</span>
+        <span>AI Product Manager</span>
+        <span>2026(a)</span>
+      </div>
+      <div class="tab-strip" role="tablist" aria-label="About tabs">
+        <button class="tab-button is-active" type="button" data-tab="expertise">个人概览</button>
+        <button class="tab-button" type="button" data-tab="services">教育与工具</button>
+      </div>
+      <div class="panel-inner">
+        <div class="section-kicker reveal">Introduction</div>
+        <div class="intro-copy">
+          <div class="browser-card reveal">
+            <div class="browser-dots"><i></i><i></i><i></i></div>
+            <div class="portrait">
+              <img src="assets/portfolio/profile-editorial-portrait-v1.png" alt="吴琬晶的抽象编辑风人物插画">
+            </div>
+          </div>
+
+          <div class="profile-summary">
+            <div class="profile-word" aria-hidden="true">PROFILE</div>
+            <div class="tab-panel is-active" data-tab-panel="expertise">
+              <div class="speech reveal">你好，我是吴琬晶</div>
+              <p class="reveal">我是一名横跨技术、设计与业务的 AI 产品经理。数字媒体技术本科让我能理解工程边界，服务设计硕士训练让我从真实用户与完整旅程出发；现在，我把两者用于企业级 AI、Agent 与新型交互产品，把抽象能力变成可执行、可解释、可验证的产品机制。</p>
+              <div class="profile-note reveal">
+                <div><span class="profile-index">01</span><span><strong>现在在做</strong><p>企业级 AI 审核与规则中心，同时持续探索 AI Agent、Web3 结算和互动娱乐产品。</p></span></div>
+                <div><span class="profile-index">02</span><span><strong>我想解决</strong><p>让复杂技术不只“能运行”，还能够被用户理解、被业务采用、被团队持续验证。</p></span></div>
+              </div>
             </div>
 
-            <div class="card" onclick="openLightbox('product', 1)">
-                <div class="card-img-wrapper">
-                    <img src="images/bar-service-cover.jpg" alt="The State Bar">
-                </div>
-                <div class="card-info">
-                    <h3>苏格兰百年酒吧数字化转型</h3>
-                    <p>服务设计咨询 | 线上线下一体化方案 | 客户完整采纳</p>
-                </div>
+            <div class="tab-panel" data-tab-panel="services">
+              <div class="speech reveal">学习与工具栈</div>
+              <div class="service-list reveal">
+                <span>格拉斯哥大学 QS78 - 服务设计（交互设计）硕士</span>
+                <span>成都大学 - 数字媒体技术（计算机类工科）本科</span>
+                <span>Figma / PRD / 原型输出 / 用户研究 / 服务蓝图</span>
+                <span>Python / Unity / UI/UX / VR / C 语言 / 数据结构与算法</span>
+              </div>
+              <div class="tag-cloud reveal">
+                <span>市场调研</span><span>客户旅程地图</span><span>Workshop</span><span>创新策略</span><span>产品迭代</span>
+              </div>
             </div>
-            
-            <div class="card" onclick="openLightbox('product', 2)">
-                <div class="card-img-wrapper">
-                    <img src="images/growth-cover.jpg" alt="全民健身增长">
-                </div>
-                <div class="card-info">
-                    <h3>“全民健身”用户增长策略</h3>
-                    <p>数据驱动运营 | 提升周活跃度与留存 | 部门最佳案例</p>
-                </div>
-            </div>
+          </div>
 
-            <div class="card" onclick="openLightbox('product', 3)">
-                <div class="card-img-wrapper">
-                    <img src="images/media-cover.jpg" alt="新媒体产品">
-                </div>
-                <div class="card-info">
-                    <h3>高校新媒体内容产品化</h3>
-                    <p>粉丝净增3w+ | A/B测试优化 | 团队效率提升40%</p>
-                </div>
-            </div>
-
+          <h2 class="reveal">Profile</h2>
         </div>
+      </div>
     </section>
 
-    <section id="tech-works" class="section-container bg-light">
-        <h2 class="section-title">数字创意与技术探索</h2>
-        <p class="section-subtitle">UI/UX · 虚拟现实(VR) · 游戏策划 · 摄影</p>
-        <div class="gallery-grid">
-            
-            <div class="card" onclick="openLightbox('tech', 0)">
-                <div class="card-img-wrapper">
-                    <img src="images/tech-1.jpg" alt="UI/UX设计">
-                </div>
-                <div class="card-info">
-                    <h3>UI/UX 交互设计集</h3>
-                    <p>基于Figma的多端界面设计探索</p>
-                </div>
-            </div>
-
-            <div class="card" onclick="openLightbox('tech', 1)">
-                <div class="card-img-wrapper">
-                    <img src="images/tech-2.jpg" alt="Unity/VR作品">
-                </div>
-                <div class="card-info">
-                    <h3>虚拟现实(VR) 开发Demo</h3>
-                    <p>基于Unity 3D的沉浸式交互体验</p>
-                </div>
-            </div>
-            
-            <div class="card" onclick="openLightbox('tech', 2)">
-                <div class="card-img-wrapper">
-                    <img src="images/photo-1.jpg" alt="摄影作品">
-                </div>
-                <div class="card-info">
-                    <h3>视觉与摄影</h3>
-                    <p>光影捕捉与视觉叙事</p>
-                </div>
-            </div>
-
-             <div class="card" onclick="openLightbox('tech', 3)">
-                <div class="card-img-wrapper">
-                    <img src="images/game-design.jpg" alt="游戏策划">
-                </div>
-                <div class="card-info">
-                    <h3>游戏策划案</h3>
-                    <p>系统机制设计与数值平衡</p>
-                </div>
-            </div>
-
+    <section class="panel approach" id="approach" data-section>
+      <div class="folio-bar">
+        <span>Portfolio</span>
+        <span>AI Product Manager</span>
+        <span>2026(a)</span>
+      </div>
+      <div class="panel-inner split">
+        <div>
+          <h2 class="reveal">从技术，<br>到体验，<br>再到产品。</h2>
+          <p class="reveal">我的路径不是一次职位切换，而是一条逐步补齐能力的成长线：先理解技术如何实现，再学习体验如何被设计，最后进入真实业务，把两者转化为能交付、能验证的产品方案。</p>
         </div>
+
+        <div>
+          <div class="method-card reveal">
+            <button class="method is-active" type="button" data-method-title="技术底座" data-method-text="数字媒体技术本科，建立编程、交互技术与工程协作基础。">
+              <i>1</i>
+              <span>成都大学数字媒体技术：从编程、Unity、VR 与交互实现出发，理解产品背后的技术边界。</span>
+            </button>
+            <button class="method" type="button" data-method-title="体验视角" data-method-text="服务设计硕士，建立用户研究、旅程与系统服务视角。">
+              <i>2</i>
+              <span>格拉斯哥大学服务设计：从单个界面走向用户旅程、服务蓝图与多角色协同。</span>
+            </button>
+            <button class="method" type="button" data-method-title="产品落地" data-method-text="在企业 AI、文旅 IP 与创业型项目中完成从问题到 MVP 的交付。">
+              <i>3</i>
+              <span>从用户研究、文旅产品到企业级 AI 与黑客松，用真实交付建立产品判断。</span>
+            </button>
+          </div>
+          <div class="method-title reveal" id="methodTitle">成长路径</div>
+        </div>
+      </div>
     </section>
 
-    <section id="experience" class="section-container">
-        <h2 class="section-title">经历与教育</h2>
-        <div class="timeline">
-            
-            <div class="timeline-item">
-                <div class="timeline-date">2024.09 - 2025.11</div>
-                <div class="timeline-content">
-                    <h3>硕士 | Design Innovation & Citizenship</h3>
-                    <h4>格拉斯哥大学 (University of Glasgow) - QS 78</h4>
-                    <p>专注于服务设计与社会创新，掌握服务蓝图、客户旅程地图、共创Workshop等方法论。</p>
+    <section class="panel work-panel" id="work" data-section>
+      <div class="folio-bar">
+        <span>Portfolio</span>
+        <span>AI Product Manager</span>
+        <span>2026(a)</span>
+      </div>
+      <div class="tab-strip">
+        <button class="tab-button is-active" type="button" data-work-tab="experience">工作经历</button>
+        <button class="tab-button" type="button" data-work-tab="projects">项目经历</button>
+      </div>
+      <div class="panel-inner">
+        <div class="work-tab-panel is-active" data-work-panel="experience">
+          <div class="work-stage reveal">
+            <div class="work-gallery is-compact">
+              <button class="work-card is-active" type="button" data-project="bossoft" data-caption="博思软件 AI 产品经理：围绕智能本体平台、智能决策、智能规则中心和财务报销 AI 平台，把制度文件、规则配置、费用行为、审核口径和异常路径拆成可执行的产品链路，输出 PRD、用例图和原型方案，支撑评审对齐。">
+                <div class="mini-browser">
+                  <div class="mini-toolbar"><i></i><i></i><i></i></div>
+                  <div class="thumb one" data-label="AI Rule Center"></div>
                 </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-date">2025.02 - 2025.06</div>
-                <div class="timeline-content">
-                    <h3>产品经理实习生</h3>
-                    <h4>Insights Learning & Development</h4>
-                    <p><strong>项目：Shared Sense 共享空间行为引导系统</strong></p>
-                    <ul>
-                        <li><strong>洞察痛点：</strong>组织20+场深度访谈，定位室友隐性冲突，提出“主动理解”匹配机制。</li>
-                        <li><strong>原型验证：</strong>使用Figma完成交互原型，测试用户“合租焦虑度”降低45%。</li>
-                        <li><strong>成果：</strong>完整方案获合作方采纳，纳入2025年产品试点计划。</li>
-                    </ul>
+                <div class="experience-title"><strong>博思软件</strong><span>AI 产品经理 · 2026.05 至今</span></div>
+              </button>
+              <button class="work-card" type="button" data-project="jxtv" data-caption="江西广播电视台 AI 产品实习生：承接广电 IP 商业化转型需求，参与千万级 IP 产品需求分析、PRD 撰写与 Figma 原型设计，完成配套小程序用户调研、场景拆解和全链路交互方案设计。">
+                <div class="mini-browser">
+                  <div class="mini-toolbar"><i></i><i></i><i></i></div>
+                  <div class="thumb two" data-label="Culture IP"></div>
                 </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-date">2024.03 - 2024.08</div>
-                <div class="timeline-content">
-                    <h3>产品运营实习生 (增长方向)</h3>
-                    <h4>江西省体育协会</h4>
-                    <p><strong>项目：“全民健身”活动用户增长</strong></p>
-                    <ul>
-                        <li><strong>策略制定：</strong>针对中老年用户流失痛点，设计“线上打卡+线下导师”策略。</li>
-                        <li><strong>活动执行：</strong>策划执行覆盖200+人的线下展演，实现线上线下闭环。</li>
-                        <li><strong>成果：</strong>有效提升周活跃度与次月留存，获评部门“最佳实践案例”。</li>
-                    </ul>
+                <div class="experience-title"><strong>江西广播电视台</strong><span>AI 产品实习生 · 2025.12 - 2026.03</span></div>
+              </button>
+              <button class="work-card" type="button" data-project="insights" data-caption="Insights Learning & Development 策略产品经理：面向 ToB 职业测评业务，通过 20+ 场用户深访洞察核心痛点，完成 B2B2C 产品方案、商业闭环和 AI 赋能测评产品规划，沉淀产品化设计规范。">
+                <div class="mini-browser">
+                  <div class="mini-toolbar"><i></i><i></i><i></i></div>
+                  <div class="thumb three" data-label="Assessment AI"></div>
                 </div>
+                <div class="experience-title"><strong>Insights L&D</strong><span>策略产品经理 · 2025.02 - 2025.06</span></div>
+              </button>
             </div>
-
-            <div class="timeline-item">
-                <div class="timeline-date">2020.09 - 2024.06</div>
-                <div class="timeline-content">
-                    <h3>本科 | 数字媒体技术</h3>
-                    <h4>成都大学 (Chengdu University)</h4>
-                    <p><strong>专业排名 1/76 | 四川省优秀毕业生 | 校特级奖学金</strong></p>
-                    <p>主修：C语言、数据结构、UI/UX设计、虚拟现实(VR)、人工智能(AI)。</p>
-                </div>
-            </div>
-
+            <p class="gallery-caption">博思软件 AI 产品经理：围绕智能本体平台、智能决策、智能规则中心和财务报销 AI 平台，把制度文件、规则配置、费用行为、审核口径和异常路径拆成可执行的产品链路，输出 PRD、用例图和原型方案，支撑评审对齐。</p>
+          </div>
         </div>
+
+        <div class="work-tab-panel" data-work-panel="projects">
+          <div class="work-stage reveal">
+            <div class="work-gallery is-featured">
+              <button class="work-card is-active" type="button" data-project="hirenet" data-caption="HireNet：把企业需求拆成可由 Agent、人才或人机协同完成的任务，并串联 Agent 接入、调用付费与链上收益分配。">
+                <div class="mini-browser">
+                  <div class="mini-toolbar"><i></i><i></i><i></i></div>
+                  <div class="thumb one" data-label="HireNet"></div>
+                </div>
+                <div class="experience-title"><strong>HireNet</strong><span>产品经理 · 2026.05</span></div>
+              </button>
+              <button class="work-card" type="button" data-project="wit" data-caption="Wit or Die 项目：作为产品经理和领队，主导基于 AI Agent 的创新互动娱乐产品，设计 AI 实时出题引擎、难度自适应机制和 Vibe Coding 工作流，最终获得 LXDAO SPARK AI 黑客松大赛 LLM 应用赛道冠军。">
+                <div class="mini-browser">
+                  <div class="mini-toolbar"><i></i><i></i><i></i></div>
+                  <div class="thumb four" data-label="Wit or Die"></div>
+                </div>
+                <div class="experience-title"><strong>Wit or Die</strong><span>产品经理 + 领队 · 2026.02</span></div>
+              </button>
+              <button class="work-card" type="button" data-project="polyscore" data-caption="PolyScore：为普通体育用户设计 2D 高效交易与 3D 沉浸式大厅双模式，并梳理钱包签名、链上确认、失败重试与兑奖反馈。">
+                <div class="mini-browser">
+                  <div class="mini-toolbar"><i></i><i></i><i></i></div>
+                  <div class="thumb three" data-label="PolyScore"></div>
+                </div>
+                <div class="experience-title"><strong>PolyScore</strong><span>产品经理 · 2026.01</span></div>
+              </button>
+              <article class="project-feature">
+                <h3>从企业需求到人机协同执行</h3>
+                <p>不是先做“Agent 市场”，而是先判断任务究竟适合 Agent、人才，还是人机协同，再生成对应的执行与结算路径。</p>
+                <p>三个项目分别证明我在企业 AI、互动娱乐与 Web3 交易体验中的产品拆解和 MVP 交付能力。</p>
+                <button class="detail-button primary" type="button" data-open-project="hirenet">查看项目详情</button>
+              </article>
+            </div>
+            <p class="gallery-caption">HireNet：把企业需求拆成可由 Agent、人才或人机协同完成的任务，并串联 Agent 接入、调用付费与链上收益分配。</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <div id="lightbox" class="lightbox">
-        <span class="close-btn" onclick="closeLightbox()">&times;</span>
-        <img class="lightbox-content" id="lightbox-img">
-        <div class="caption" id="caption"></div>
-        <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
-        <a class="next" onclick="changeSlide(1)">&#10095;</a>
-    </div>
+    <section class="panel project-detail-panel" id="project-detail" data-section>
+      <div class="folio-bar">
+        <span>Portfolio</span>
+        <span>Project Detail</span>
+        <span>Case Study</span>
+      </div>
+      <div class="panel-inner project-detail-layout">
+        <div class="project-detail-intro">
+          <div class="section-kicker reveal">Case Study</div>
+          <h2 class="project-detail-title reveal" id="projectDetailTitle" data-editable="title">智能规则中心与财务报销 AI 审核平台</h2>
+          <div class="project-detail-meta reveal">
+            <span id="projectDetailCompany" data-editable="company">博思软件</span>
+            <span id="projectDetailRole" data-editable="role">AI 产品经理</span>
+            <span id="projectDetailPeriod" data-editable="period">2026.05 至今</span>
+          </div>
+          <div class="detail-actions reveal">
+            <button class="detail-button" type="button" id="projectBack">返回项目列表</button>
+            <button class="detail-button primary" type="button" id="projectEditToggle">编辑详情</button>
+            <button class="detail-button" type="button" id="projectSave" disabled>保存修改</button>
+            <button class="detail-button" type="button" id="projectReset">恢复默认</button>
+          </div>
+          <div class="detail-status" id="projectDetailStatus" aria-live="polite"></div>
+          <nav class="case-nav reveal" aria-label="项目详情目录">
+            <button class="is-active" type="button" data-case-target="case-overview"><span>01</span><span>项目概览</span></button>
+            <button type="button" data-case-target="case-dilemma"><span>02</span><span>问题与困境</span></button>
+            <button type="button" data-case-target="case-question"><span>03</span><span>核心命题</span></button>
+            <button type="button" data-case-target="case-solution"><span>04</span><span>方案与场景</span></button>
+            <button type="button" data-case-target="case-impact"><span>05</span><span>结果与验证</span></button>
+            <button type="button" data-case-target="case-reflection"><span>06</span><span>反思与延伸</span></button>
+          </nav>
+        </div>
 
-    <footer>
-        <p>&copy; 2025 吴琬晶. All Rights Reserved. | 19113588879</p>
-    </footer>
+        <article class="project-detail-card reveal">
+          <section class="case-section" id="case-overview" data-case-section>
+            <span class="case-eyebrow">01 / Overview</span>
+            <h3>先快速理解项目</h3>
+            <p class="project-summary" id="projectDetailSummary" data-editable="summary">围绕智能本体平台、智能决策、智能规则中心和财务报销 AI 平台，把制度文件、规则配置、费用行为、审核口径和异常路径拆成可执行的产品链路。</p>
+            <div class="detail-tags" id="projectDetailTags" data-editable="tags"></div>
+            <figure class="case-media-slot" aria-label="项目封面图预留位置">
+              <img class="asset-image" id="projectCoverAsset" data-project-asset="cover" alt="">
+            </figure>
+          </section>
 
-    <script src="script.js"></script>
+          <section class="case-section" id="case-dilemma" data-case-section>
+            <span class="case-eyebrow">02 / Dilemma</span>
+            <h3>用户或业务为什么会被卡住？</h3>
+            <ul class="detail-list" id="projectDetailProblems" data-editable="problems"></ul>
+          </section>
+
+          <section class="case-section" id="case-question" data-case-section>
+            <span class="case-eyebrow">03 / How Might We</span>
+            <h3>把问题收束成一个值得解决的命题</h3>
+            <div class="case-question" id="projectDetailQuestion">我们如何减少复杂信息与执行过程之间的损耗，让用户更快做出正确判断？</div>
+          </section>
+
+          <section class="case-section" id="case-solution" data-case-section>
+            <span class="case-eyebrow">04 / Final Solution</span>
+            <h3>按关键场景展开解决方案</h3>
+            <ul class="detail-list" id="projectDetailActions" data-editable="actions"></ul>
+            <figure class="case-media-slot" aria-label="产品流程图或界面展示预留位置">
+              <img class="asset-image" id="projectFlowAsset" data-project-asset="flow" alt="">
+            </figure>
+          </section>
+
+          <section class="case-section" id="case-impact" data-case-section>
+            <span class="case-eyebrow">05 / Impact</span>
+            <h3>结果、验证与有效信号</h3>
+            <ul class="detail-list" id="projectDetailOutcomes" data-editable="outcomes"></ul>
+          </section>
+
+          <section class="case-section" id="case-reflection" data-case-section>
+            <span class="case-eyebrow">06 / Reflection</span>
+            <h3>如果继续推进，我会验证什么？</h3>
+            <p class="project-summary" id="projectDetailReflection">下一步会围绕真实用户反馈、关键链路完成率和异常场景继续验证，避免方案只停留在概念完整，而没有进入可持续迭代。</p>
+            <figure class="case-media-slot" aria-label="视觉细节或后续迭代图预留位置">
+              <img class="asset-image" id="projectDetailsAsset" data-project-asset="details" alt="">
+            </figure>
+            <div class="case-project-switcher">
+              <button type="button" id="previousProject">← 上一个项目</button>
+              <button type="button" id="nextProject">下一个项目 →</button>
+            </div>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel process-panel" id="process" data-section>
+      <div class="folio-bar">
+        <span>Portfolio</span>
+        <span>AI Product Manager</span>
+        <span>2026(a)</span>
+      </div>
+      <div class="tab-strip">
+        <button class="tab-button is-active" type="button" data-process-tab="workflow">工作流</button>
+        <button class="tab-button" type="button" data-process-tab="capability">能力结构</button>
+      </div>
+      <div class="panel-inner">
+        <div class="process-tab-panel is-active" data-process-panel="workflow">
+          <div class="process-stage reveal">
+            <div class="process-list">
+              <button class="process-item is-active" type="button" data-process="需求洞察：从 B 端后台使用场景、用户访谈、制度条款、业务目标和异常路径中定位真正需要被产品承接的问题。">
+                <div class="process-icon"><span class="line-icon icon-search"></span></div>
+                <strong>需求洞察</strong>
+                <p>业务场景、用户研究、制度与异常路径。</p>
+              </button>
+              <button class="process-item" type="button" data-process="机制建模：将规则、样本、审核、验证、追溯和反馈转化为业务可理解的产品模块，降低 AI 概念理解成本。">
+                <div class="process-icon"><span class="line-icon icon-plan"></span></div>
+                <strong>机制建模</strong>
+                <p>规则、方案、样本、验证与追溯。</p>
+              </button>
+              <button class="process-item" type="button" data-process="原型交付：通过 PRD、Figma、用例图、流程图和原型方案，推动业务、设计、研发和评审方对齐。">
+                <div class="process-icon"><span class="line-icon icon-execute"></span></div>
+                <strong>原型交付</strong>
+                <p>PRD、Figma、用例图与前后台链路。</p>
+              </button>
+              <button class="process-item" type="button" data-process="验证迭代：用数据、反馈和试点结果验证产品判断，沉淀 MVP 方法论与标准化产研 SOP。">
+                <div class="process-icon"><span class="line-icon icon-optimize"></span></div>
+                <strong>验证迭代</strong>
+                <p>MVP、数据复盘、试点计划与 SOP。</p>
+              </button>
+            </div>
+            <p class="process-detail" id="processDetail">需求洞察：从 B 端后台使用场景、用户访谈、制度条款、业务目标和异常路径中定位真正需要被产品承接的问题。</p>
+          </div>
+        </div>
+
+        <div class="process-tab-panel" data-process-panel="capability">
+          <div class="process-stage capability-stage reveal">
+            <div class="process-list">
+              <button class="process-item is-active" type="button" data-process="产品拆解能力：能把复杂业务目标拆成角色、场景、规则、流程、异常和验收口径，形成 PRD、用例图和原型方案。">
+                <div class="process-icon"><span class="line-icon icon-plan"></span></div>
+                <strong>产品拆解</strong>
+                <p>PRD、用例、规则、异常路径。</p>
+              </button>
+              <button class="process-item" type="button" data-process="服务设计能力：服务设计硕士背景，能用用户研究、客户旅程地图、服务蓝图和 workshop 对齐用户体验与业务机制。">
+                <div class="process-icon"><span class="line-icon icon-search"></span></div>
+                <strong>服务设计</strong>
+                <p>用户研究、旅程地图、服务蓝图。</p>
+              </button>
+              <button class="process-item" type="button" data-process="技术理解能力：数字媒体技术本科背景，理解 Python、Unity、VR、C 语言、数据结构与算法，能和研发讨论可落地边界。">
+                <div class="process-icon"><span class="line-icon icon-execute"></span></div>
+                <strong>技术理解</strong>
+                <p>AI、Python、VR、数据结构。</p>
+              </button>
+              <button class="process-item" type="button" data-process="跨界协同能力：能在业务、设计、技术和评审方之间转译信息，推动复杂项目从概念讨论进入可执行方案。">
+                <div class="process-icon"><span class="line-icon icon-optimize"></span></div>
+                <strong>跨界协同</strong>
+                <p>业务对齐、评审沟通、方案落地。</p>
+              </button>
+            </div>
+            <p class="process-detail">产品拆解能力：能把复杂业务目标拆成角色、场景、规则、流程、异常和验收口径，形成 PRD、用例图和原型方案。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel metrics" id="metrics" data-section>
+      <div class="folio-bar">
+        <span>Portfolio</span>
+        <span>Skills & Other Works</span>
+        <span>Archive</span>
+      </div>
+      <div class="panel-inner">
+        <div class="outputs-header">
+          <div>
+            <div class="section-kicker reveal">Skills / Other Works</div>
+            <h2 class="reveal">技能与<br>其他作品</h2>
+          </div>
+          <p class="reveal">这一区不再作为核心项目证明，而是放在后半段补充展示我的能力结构和可延展作品：产品方法、原型表达、研究分析、视觉与技术基础。它更像作品集的侧边档案，用来帮助读者快速判断我还能做什么。</p>
+        </div>
+
+        <div class="outputs-board" aria-label="技能与其他作品展示">
+          <article class="output-tile output-prd reveal">
+            <span class="output-label">Product Thinking</span>
+            <h3>AI 产品拆解能力</h3>
+            <p>能把复杂业务目标拆成角色、场景、规则、流程、异常路径和验收口径，形成团队可讨论的产品方案。</p>
+            <div class="output-card-stack" aria-hidden="true">
+              <div class="output-doc"><strong>场景拆解</strong><span></span><i></i><span></span><i></i></div>
+              <div class="output-doc"><strong>机制建模</strong><span></span><i></i><span></span><i></i></div>
+            </div>
+            <div class="output-toolstrip" aria-hidden="true">
+              <span>角色</span><span>场景</span><span>规则</span><span>流程</span><span>验收</span>
+            </div>
+          </article>
+
+          <article class="output-tile output-flow reveal">
+            <span class="output-label">Research / Service Design</span>
+            <h3>用户研究与服务设计</h3>
+            <p>用访谈、旅程地图、服务蓝图和 workshop 梳理用户行为与业务机制之间的断点。</p>
+            <div class="output-flow-map" aria-hidden="true">
+              <span class="flow-node">用户洞察</span>
+              <span class="flow-node">旅程断点</span>
+              <span class="flow-node">服务蓝图</span>
+              <i class="flow-link one"></i>
+              <i class="flow-link two"></i>
+            </div>
+          </article>
+
+          <article class="output-tile output-rules reveal">
+            <span class="output-label">Tools / Tech Literacy</span>
+            <h3>技术理解</h3>
+            <p>具备数字媒体技术背景，能和研发讨论 AI、Python、VR、数据结构与工程落地边界。</p>
+            <div class="rule-table" aria-hidden="true">
+              <span><b>Python</b><em>可沟通</em></span>
+              <span><b>Unity / VR</b><em>有基础</em></span>
+              <span><b>AI Agent</b><em>能拆解</em></span>
+            </div>
+          </article>
+
+          <article class="output-tile output-prototype reveal">
+            <span class="output-label">Prototype / Interaction</span>
+            <h3>原型与交互表达</h3>
+            <p>用 Figma、HTML Demo、流程图把抽象方案做成可评审、可点击、可走查的交付形态。</p>
+            <div class="prototype-window" aria-hidden="true">
+              <header><i></i><i></i><i></i></header>
+              <div></div>
+            </div>
+          </article>
+
+          <article class="output-tile output-sop reveal">
+            <span class="output-label">Other Works</span>
+            <h3>其他作品方向</h3>
+            <p>除 AI 产品项目外，也保留视觉观察、文旅 IP 小程序、测评产品方案、互动娱乐 MVP 等不同类型作品入口。</p>
+            <div class="sop-cards" aria-hidden="true">
+              <span>文旅 IP<br>小程序</span>
+              <span>职业测评<br>产品方案</span>
+              <span>互动娱乐<br>MVP</span>
+            </div>
+          </article>
+
+          <article class="output-tile output-review reveal">
+            <span class="output-label">Honors / Signals</span>
+            <h3>补充信号</h3>
+            <p>用简短信息补充专业背景、比赛经历与语言能力，不抢主项目叙事。</p>
+            <div class="review-panel" aria-hidden="true">
+              <span>专业年级排名第一</span>
+              <span>计算机设计大赛国赛三等奖</span>
+              <span>雅思 6.0 / 英文资料跟进</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel photo-panel" id="photography" data-section>
+      <div class="folio-bar">
+        <span>Portfolio</span>
+        <span>Photography</span>
+        <span>Small Archive</span>
+      </div>
+      <div class="panel-inner photo-entry">
+        <div class="photo-copy">
+          <div class="section-kicker reveal">Beyond Work</div>
+          <h2 class="reveal">工作之外，<br>我如何观察世界</h2>
+          <p class="reveal">摄影不是技能清单里的装饰，而是我保持观察的方法：留意人与环境的关系、空间中的秩序，以及一个场景为什么会让人产生情绪。它也持续影响我做用户研究、交互原型和产品叙事的方式。</p>
+          <a class="action-link primary reveal" href="#contact">和我聊聊</a>
+        </div>
+        <div class="photo-grid reveal">
+          <article class="photo-card">
+            <div class="photo-frame photo-one" data-label="Urban"></div>
+            <strong>城市与秩序</strong>
+            <span>从街道、建筑和光影里观察系统如何被人使用。</span>
+          </article>
+          <article class="photo-card">
+            <div class="photo-frame photo-two" data-label="Portrait"></div>
+            <strong>人物与关系</strong>
+            <span>关注人物状态、环境线索与真实行为之间的联系。</span>
+          </article>
+          <article class="photo-card">
+            <div class="photo-frame photo-three" data-label="Travel"></div>
+            <strong>旅行与变化</strong>
+            <span>在陌生情境中重新理解选择、节奏与体验。</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel contact contact-collage" id="contact" data-section>
+      <div class="folio-bar">
+        <span>Portfolio</span>
+        <span>AI Product Manager / Service Designer</span>
+        <span>End / 09</span>
+      </div>
+      <div class="panel-inner contact-collage-layout">
+        <div class="contact-collage-copy">
+          <div class="section-kicker reveal">Open to opportunities</div>
+          <h2 class="reveal">MAKE AI<span>WORK.</span></h2>
+          <p class="contact-value reveal">我关注的不是给产品贴上 AI 标签，而是把复杂能力翻译成用户能理解、业务能执行、团队能验证的产品机制。</p>
+          <div class="contact-signal-row reveal" aria-label="核心能力">
+            <span>AI 应用产品</span><span>B 端业务流程</span><span>体验与机制设计</span><span>服务设计</span>
+          </div>
+          <div class="contact-actions reveal">
+            <a class="contact-action primary" href="tel:19113588879"><span class="cta-label">Start a conversation</span><span class="cta-arrow">↗</span></a>
+            <button class="contact-action" type="button" id="copyEmail"><span class="contact-icon">@</span><span>a742058032@163.com</span><span>复制</span></button>
+            <div class="contact-resource-row">
+              <span class="contact-resource-link" aria-disabled="true" title="等待补充 LinkedIn 个人主页地址"><span>LinkedIn</span><span>↗</span></span>
+              <a class="contact-resource-link" href="Jade_AI%20PM.pdf" download="Wu-Wanjing-AI-Product-Manager-CV.pdf"><span>Download CV</span><span>↓</span></a>
+            </div>
+          </div>
+          <p class="contact-proof reveal">专业年级排名第一 · 四川省优秀毕业生（前 1%） · 计算机设计大赛国赛三等奖 · 雅思 6.0</p>
+          <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+        </div>
+        <div class="contact-collage-stage reveal" aria-label="由工作、沟通与交付元素组成的能力拼贴">
+          <img class="collage-core" src="assets/portfolio/hero/illustration/central-composition-lime-cutout-v4.png" alt="由键盘按键组成的 Work with me 拼贴">
+          <span class="collage-caption cap-one">从业务问题出发</span>
+          <span class="collage-caption cap-two">把机制做成产品</span>
+          <span class="collage-caption cap-three">用验证推动落地</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const page = document.querySelector("main.page");
+    ["cover", "about", "work", "project-detail", "approach", "process", "metrics", "photography", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean)
+      .forEach((section) => page.appendChild(section));
+
+    if (window.location.hash) {
+      window.setTimeout(() => {
+        const hashTarget = document.querySelector(window.location.hash);
+        if (hashTarget) window.scrollTo({ top: hashTarget.offsetTop, behavior: "auto" });
+      }, 120);
+    }
+
+    const sections = [...document.querySelectorAll("[data-section]")];
+    const navLinks = [...document.querySelectorAll(".nav-pill")];
+    const railDots = [...document.querySelectorAll(".rail-dot")];
+    const revealItems = [...document.querySelectorAll(".reveal")];
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const loadAssetImage = (image, source = image.getAttribute("src")) => {
+      const container = image.parentElement;
+      container.classList.remove("has-asset");
+      image.onload = () => container.classList.add("has-asset");
+      image.onerror = () => container.classList.remove("has-asset");
+      if (source && image.getAttribute("src") !== source) image.setAttribute("src", source);
+      if (image.complete && image.naturalWidth > 0) container.classList.add("has-asset");
+    };
+
+    document.querySelectorAll("img[data-asset-image]").forEach((image) => loadAssetImage(image));
+
+    const setActiveNavigation = (id) => {
+      navLinks.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`));
+      railDots.forEach((dot) => dot.classList.toggle("is-active", dot.getAttribute("href") === `#${id}`));
+      const activeIndex = railDots.findIndex((dot) => dot.getAttribute("href") === `#${id}`);
+      const indexNumber = document.getElementById("indexNumber");
+      if (indexNumber && activeIndex >= 0) indexNumber.textContent = String(activeIndex + 1).padStart(2, "0");
+    };
+
+    const syncTopNavigation = () => {
+      if (!document.body.classList.contains("is-detail-view") && window.scrollY < 80) {
+        setActiveNavigation("cover");
+      }
+    };
+    window.addEventListener("scroll", syncTopNavigation, { passive: true });
+    syncTopNavigation();
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveNavigation(entry.target.id);
+        }
+      });
+    }, { threshold: 0.42 });
+
+    sections.forEach((section) => sectionObserver.observe(section));
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+
+    document.querySelectorAll(".strategy-card button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".strategy-card button").forEach((item) => item.classList.remove("is-selected"));
+        button.classList.add("is-selected");
+      });
+    });
+
+    const tabButtons = [...document.querySelectorAll("[data-tab]")];
+    const tabPanels = [...document.querySelectorAll("[data-tab-panel]")];
+    tabButtons.forEach((button) => {
+      const isActive = button.classList.contains("is-active");
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-selected", String(isActive));
+      button.setAttribute("tabindex", isActive ? "0" : "-1");
+    });
+
+    let aboutTabAnimating = false;
+    tabButtons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        const tab = button.dataset.tab;
+        const currentButton = tabButtons.find((item) => item.classList.contains("is-active"));
+        const currentPanel = tabPanels.find((panel) => panel.classList.contains("is-active"));
+        const nextPanel = tabPanels.find((panel) => panel.dataset.tabPanel === tab);
+        if (!nextPanel || currentButton === button || aboutTabAnimating) return;
+
+        aboutTabAnimating = true;
+        tabButtons.forEach((item) => {
+          const isSelected = item === button;
+          item.classList.toggle("is-active", isSelected);
+          item.setAttribute("aria-selected", String(isSelected));
+          item.setAttribute("tabindex", isSelected ? "0" : "-1");
+        });
+
+        tabPanels.forEach((panel) => {
+          panel.getAnimations().forEach((animation) => animation.cancel());
+          panel.style.removeProperty("opacity");
+          panel.style.removeProperty("transform");
+        });
+
+        if (!prefersReducedMotion && currentPanel) {
+          const exitAnimation = currentPanel.animate([
+            { opacity: 1, transform: "translateX(0)" },
+            { opacity: 0, transform: "translateX(-18px)" }
+          ], { duration: 180, easing: "ease-in" });
+          try {
+            await exitAnimation.finished;
+          } catch (error) {
+            // A rapid second selection can cancel the previous transition safely.
+          }
+        }
+
+        tabPanels.forEach((panel) => panel.classList.toggle("is-active", panel === nextPanel));
+        tabPanels.forEach((panel) => panel.getAnimations().forEach((animation) => animation.cancel()));
+        if (!prefersReducedMotion) {
+          nextPanel.animate([
+            { opacity: 0, transform: "translateX(22px)" },
+            { opacity: 1, transform: "translateX(0)" }
+          ], { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "none" });
+        }
+        aboutTabAnimating = false;
+      });
+    });
+
+    const setupScopedTabs = (buttonSelector, panelSelector, buttonKey, panelKey) => {
+      const buttons = [...document.querySelectorAll(buttonSelector)];
+      const panels = [...document.querySelectorAll(panelSelector)];
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const selected = button.dataset[buttonKey];
+          buttons.forEach((item) => item.classList.toggle("is-active", item === button));
+          panels.forEach((panel) => panel.classList.toggle("is-active", panel.dataset[panelKey] === selected));
+        });
+      });
+    };
+
+    setupScopedTabs("[data-work-tab]", "[data-work-panel]", "workTab", "workPanel");
+    setupScopedTabs("[data-process-tab]", "[data-process-panel]", "processTab", "processPanel");
+
+    const methodTitle = document.getElementById("methodTitle");
+    document.querySelectorAll(".method").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".method").forEach((item) => item.classList.remove("is-active"));
+        button.classList.add("is-active");
+        methodTitle.textContent = button.dataset.methodTitle;
+        methodTitle.title = button.dataset.methodText;
+      });
+    });
+
+    const projectDefaults = {
+      bossoft: {
+        title: "智能规则中心与财务报销 AI 审核平台",
+        company: "博思软件",
+        role: "AI 产品经理",
+        period: "2026.05 至今",
+        summary: "围绕智能本体平台、智能决策、智能规则中心和财务报销 AI 平台，把制度文件、规则配置、费用行为、审核口径和异常路径拆成可执行的产品链路。",
+        problems: [
+          "智能本体、智能决策等技术概念较抽象，业务方难以直接理解其落地价值。",
+          "财务报销制度规则复杂，页面设计容易停留在技术配置，缺少业务可感知路径。",
+          "审核口径、异常路径和验证反馈需要形成可追溯、可评审、可迭代的闭环。"
+        ],
+        actions: [
+          "研究 Palantir AIP 与 FDE 交付模式，提炼从业务场景切入、用工作流验证价值的产品方法。",
+          "围绕国内公务出差报销场景，拆解制度条款、费用行为、审核口径和异常路径。",
+          "输出 PRD、用例图和原型方案，推动智能规则中心、验证链路和评审对齐。"
+        ],
+        outcomes: [
+          "将技术概念转译为规则、方案、样本、验证、追溯等业务可感知产品能力。",
+          "形成从制度文件到前台审核执行的规则产品链路，支撑方案落地。",
+          "推动团队讨论从技术模块转向可落地的审核工作流设计。"
+        ],
+        tags: ["AI 应用产品", "智能规则中心", "财务报销审核", "PRD", "用例图", "原型方案"]
+      },
+      jxtv: {
+        title: "文旅 IP 商业化与数字资产双产品线",
+        company: "江西广播电视台",
+        role: "AI 产品实习生",
+        period: "2025.12 - 2026.03",
+        summary: "承接广电 IP 商业化转型需求，参与千万级 IP 产品需求分析、PRD 撰写与 Figma 原型设计，完成配套小程序调研、场景拆解与全链路交互方案。",
+        problems: [
+          "文旅节目 IP 需要从流量承接转向可复用的商业化产品能力。",
+          "用户需求、节目场景和实体周边需要被串成完整体验链路。",
+          "跨部门协作中，产品预期、核心功能和交付效率需要统一。"
+        ],
+        actions: [
+          "针对《和江西的 100 次乡遇》乡村文旅节目 IP，参与小程序用户需求调研与场景拆解。",
+          "撰写 PRD 并完成 Figma 原型设计，设计文旅互动转化和数字资产产品方案。",
+          "引入 AIGC 重构产研工作流，拉齐多方业务预期，沉淀标准化产研 SOP。"
+        ],
+        outcomes: [
+          "上线 2 日内下载量破百，核心功能使用 500+ 次。",
+          "通过用户行为数据分析复盘，沉淀 MVP 验证方法论。",
+          "统筹全生命周期管理，交付效率提升 30%+。"
+        ],
+        tags: ["文旅 IP", "小程序", "Figma 原型", "AIGC 工作流", "MVP 验证", "数据复盘"]
+      },
+      insights: {
+        title: "AI 赋能职业测评与 B2B2C 产品方案",
+        company: "Insights Learning & Development",
+        role: "策略产品经理",
+        period: "2025.02 - 2025.06",
+        summary: "面向 ToB 职业测评业务，通过用户访谈、商业闭环设计和 AI 赋能方案规划，把传统测评报告转化为更轻量、低门槛、可迭代的产品体系。",
+        problems: [
+          "传统测评报告用户转化意愿低，使用门槛和合租前焦虑较高。",
+          "B2B2C 业务拓新需要更清晰的商业闭环和产品路线图。",
+          "测评数据需要从静态报告转化为可社交、可互动、可持续运营的产品能力。"
+        ],
+        actions: [
+          "通过 20+ 场用户深度访谈挖掘核心痛点，确定以事前预期管理为核心的产品方向。",
+          "设计动态生成个性化共情建议的产品功能，规划 LLM 大模型赋能方案。",
+          "完成 2 轮产品敏捷迭代，输出商业方案与产品演进路线图。"
+        ],
+        outcomes: [
+          "引入动物原型体系完成产品化设计，使目标用户合租前焦虑度降低 45%。",
+          "将 AI 赋能测评产品成功纳入合作方 2026 年试点计划。",
+          "沉淀 AI + 测评产品落地框架与 C 端轻量化产品设计规范。"
+        ],
+        tags: ["ToB 测评", "B2B2C", "用户深访", "LLM 方案", "商业闭环", "产品路线图"]
+      },
+      hirenet: {
+        title: "HireNet - AI Agent 劳动力与链上结算网络",
+        company: "AI × Web3 Agentic Builders Hackathon · Cobo Track",
+        role: "产品经理",
+        period: "2026.05",
+        summary: "围绕企业面对新需求时‘该招聘人才还是调用 AI’的判断难题，设计任务拆解、执行匹配、Agent 接入调用与链上收益分配的完整产品链路。",
+        problems: [
+          "企业拿到业务需求后，难以判断哪些任务适合 Agent、人才或人机协同。",
+          "Agent 能力、适用任务、调用价格和真实服务端点缺少统一的可验证接入方式。",
+          "调用完成后的付费、交付与多方收益分配需要形成清晰闭环。"
+        ],
+        actions: [
+          "设计‘需求拆解—执行判断—资源匹配’流程，仅对确需人工参与的任务生成岗位。",
+          "将 Agent 设计为可购买调用的服务，通过 MCP 端点验证工具能力后上架。",
+          "串联企业授权付费、Agent 执行、结果交付与创作者、平台、税费账户的收益分配。"
+        ],
+        outcomes: [
+          "形成从企业模糊需求到可执行任务的结构化分流机制。",
+          "建立 Agent 服务可验证接入与持续调用的产品框架。",
+          "规划接入 Cobo 记录交易哈希，让创作者持续查看调用次数与收益。"
+        ],
+        tags: ["AI Agent", "任务拆解", "MCP", "人机协同", "Web3", "链上结算"]
+      },
+      wit: {
+        title: "Wit or Die - 基于 AI Agent 的创新互动娱乐产品",
+        company: "LXDAO SPARK AI 黑客松",
+        role: "产品经理 + 领队",
+        period: "2026.02",
+        summary: "主导基于 AI Agent 的创新互动娱乐产品，从核心玩法、实时出题引擎、难度自适应到 Vibe Coding 工作流，完成一周内的 MVP 敏捷交付。",
+        problems: [
+          "传统教育产品题库固定、互动弱，难以匹配真实多人房间内的能力差异。",
+          "大模型生成代码和题目容易产生幻觉，需要建立约束与验证机制。",
+          "比赛周期短，预想功能与实际开发时间存在明显冲突。"
+        ],
+        actions: [
+          "洞察题库死板痛点，设计并接入 SpoonOS AI Agent，打造 AI 实时出题引擎。",
+          "利用大语言模型实时分析房间内玩家平均英语水平，动态生成个性化题目。",
+          "建立多重文件架构强约束 SOP，减少模型输出错误，并统筹全盘进行需求降级。"
+        ],
+        outcomes: [
+          "实现千人千面的难度自适应，增强生存博弈互动体验。",
+          "一周内完成全套核心功能与演示物料剪辑。",
+          "获得 LXDAO SPARK AI 黑客松大赛 LLM 应用赛道冠军。"
+        ],
+        tags: ["AI Agent", "SpoonOS", "互动娱乐", "Vibe Coding", "MVP", "黑客松冠军"]
+      },
+      polyscore: {
+        title: "PolyScore - 基于 Solana 的沉浸式体育与电竞预测市场",
+        company: "Solana Hackathon",
+        role: "产品经理",
+        period: "2026.01",
+        summary: "针对传统预测市场像交易终端、普通体育用户难理解的问题，设计 2D 高效交易与 3D 沉浸大厅双模式，并补齐链上交易状态反馈。",
+        problems: [
+          "传统预测市场界面偏专业交易终端，体育用户发现赛事与参与交易的门槛高。",
+          "钱包签名、链上确认和失败状态给普通用户带来较强不确定感。",
+          "黑客松周期内前端、后端与智能合约联调时间不足。"
+        ],
+        actions: [
+          "以 3D 大厅承担赛事发现和社交参与，以 2D 界面保障市场比较与交易效率。",
+          "梳理创建事件、连接钱包、下注、确认、兑奖及失败重试的状态反馈。",
+          "负责需求优先级与功能降级，优先保障核心交易链路可运行。"
+        ],
+        outcomes: [
+          "在沉浸体验与交易效率之间建立清晰的双模式分工。",
+          "降低用户对链上交易结果的不确定感。",
+          "完成 MVP、商业 Proposal 与生态资源对接，并获得 Best Vibe。"
+        ],
+        tags: ["Solana", "预测市场", "3D 体验", "链上交易", "MVP", "Best Vibe"]
+      }
+    };
+
+    const projectStorageKey = "wu-wanjing-portfolio-project-edits";
+    const cloneProject = (project) => JSON.parse(JSON.stringify(project));
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "\"": "&quot;",
+      "'": "&#39;"
+    }[char]));
+    const renderList = (items) => items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+    const renderTags = (items) => items.map((item) => `<span>${escapeHtml(item)}</span>`).join("");
+    const readSavedProjects = () => {
+      try {
+        return JSON.parse(localStorage.getItem(projectStorageKey) || "{}");
+      } catch (error) {
+        return {};
+      }
+    };
+
+    let savedProjects = readSavedProjects();
+    const projectData = Object.keys(projectDefaults).reduce((data, key) => {
+      data[key] = { ...cloneProject(projectDefaults[key]), ...(savedProjects[key] || {}) };
+      return data;
+    }, {});
+    let activeProjectKey = "bossoft";
+    let isProjectEditing = false;
+
+    const projectDetailPanel = document.getElementById("project-detail");
+    const projectDetailStatus = document.getElementById("projectDetailStatus");
+    const projectEditToggle = document.getElementById("projectEditToggle");
+    const projectSave = document.getElementById("projectSave");
+    const projectReset = document.getElementById("projectReset");
+    const projectBack = document.getElementById("projectBack");
+    const projectFields = {
+      title: document.getElementById("projectDetailTitle"),
+      company: document.getElementById("projectDetailCompany"),
+      role: document.getElementById("projectDetailRole"),
+      period: document.getElementById("projectDetailPeriod"),
+      summary: document.getElementById("projectDetailSummary"),
+      problems: document.getElementById("projectDetailProblems"),
+      actions: document.getElementById("projectDetailActions"),
+      outcomes: document.getElementById("projectDetailOutcomes"),
+      tags: document.getElementById("projectDetailTags")
+    };
+    const projectQuestions = {
+      bossoft: "我们如何把制度条款转化为可执行、可解释、可追溯的 AI 审核流程，同时保留清晰的人工兜底边界？",
+      jxtv: "我们如何让节目 IP 不止被观看，而是自然延伸到年轻用户愿意参与和传播的文旅体验？",
+      insights: "我们如何在不让用户感到被评判的前提下，把专业测评转化为更易理解、更愿意分享的沟通建议？",
+      hirenet: "我们如何判断一项任务应该交给 Agent、人才还是人机协同，并让调用、交付和结算形成闭环？",
+      wit: "我们如何让 AI 实时适配多人游戏中的能力差异，同时在一周内交付可玩的核心体验？",
+      polyscore: "我们如何让普通体育用户享受沉浸式赛事体验，又不牺牲预测交易的效率与确定感？"
+    };
+    const projectReflections = {
+      bossoft: "下一步重点验证规则准确率、证据定位可信度、人工复核效率与异常场景覆盖，确保 AI 审核真正进入业务闭环。",
+      jxtv: "下一步会用真实节目观众测试内容入口、参与意愿与传播动机，再决定哪些 IP 能力值得产品化。",
+      insights: "下一步需要验证不同测评结果下的语言边界、建议有效性和用户对 AI 个性化内容的信任程度。",
+      hirenet: "下一步会验证任务拆解质量、Agent 可用性检查、争议处理与链上结算透明度，避免平台只形成供给列表。",
+      wit: "下一步会测试动态难度是否真的改善留存与多人互动，并补齐生成内容安全、题目质量和失败降级机制。",
+      polyscore: "下一步会验证 2D 与 3D 模式之间的切换成本、链上失败反馈，以及沉浸体验是否真正帮助赛事发现。"
+    };
+    const projectDetailQuestion = document.getElementById("projectDetailQuestion");
+    const projectDetailReflection = document.getElementById("projectDetailReflection");
+    const editableProjectFields = [...projectDetailPanel.querySelectorAll("[data-editable]")];
+
+    const setProjectEditing = (enabled) => {
+      isProjectEditing = enabled;
+      projectDetailPanel.classList.toggle("is-editing", enabled);
+      editableProjectFields.forEach((field) => {
+        field.contentEditable = enabled ? "true" : "false";
+      });
+      projectEditToggle.textContent = enabled ? "退出编辑" : "编辑详情";
+      projectEditToggle.setAttribute("aria-pressed", String(enabled));
+      projectSave.disabled = !enabled;
+    };
+
+    const renderProjectDetail = (key) => {
+      const projectKey = projectData[key] ? key : "bossoft";
+      const project = projectData[projectKey];
+      activeProjectKey = projectKey;
+      setProjectEditing(false);
+      projectFields.title.textContent = project.title;
+      projectFields.company.textContent = project.company;
+      projectFields.role.textContent = project.role;
+      projectFields.period.textContent = project.period;
+      projectFields.summary.textContent = project.summary;
+      projectFields.problems.innerHTML = project.problemsHtml || renderList(project.problems);
+      projectFields.actions.innerHTML = project.actionsHtml || renderList(project.actions);
+      projectFields.outcomes.innerHTML = project.outcomesHtml || renderList(project.outcomes);
+      projectFields.tags.innerHTML = project.tagsHtml || renderTags(project.tags);
+      projectDetailQuestion.textContent = projectQuestions[projectKey] || "我们如何让复杂问题变得可理解、可执行，并能够被真实结果验证？";
+      projectDetailReflection.textContent = projectReflections[projectKey] || "下一步会围绕真实用户反馈、关键链路完成率和异常场景继续验证。";
+      document.querySelectorAll("img[data-project-asset]").forEach((image) => {
+        loadAssetImage(image, `assets/portfolio/projects/${projectKey}/${image.dataset.projectAsset}.webp`);
+      });
+      projectDetailStatus.textContent = "";
+    };
+
+    const scrollToPageTop = () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    };
+
+    const scrollToSection = (section) => {
+      const top = window.scrollY + section.getBoundingClientRect().top;
+      window.scrollTo({ top, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    };
+
+    const updateRoute = (hash, shouldReplace = false) => {
+      const nextUrl = `${window.location.pathname}${window.location.search}${hash}`;
+      if (shouldReplace) {
+        window.history.replaceState({}, "", nextUrl);
+      } else {
+        window.history.pushState({}, "", nextUrl);
+      }
+    };
+
+    const showProjectDetail = (key, shouldUpdateRoute = true) => {
+      renderProjectDetail(key);
+      document.body.classList.add("is-detail-view");
+      projectDetailPanel.querySelectorAll(".reveal").forEach((item) => item.classList.add("is-visible"));
+      setActiveNavigation("project-detail");
+      if (shouldUpdateRoute) {
+        updateRoute(`#project-detail/${encodeURIComponent(activeProjectKey)}`);
+      }
+      scrollToPageTop();
+    };
+
+    const caseNavButtons = [...document.querySelectorAll("[data-case-target]")];
+    const caseSections = [...document.querySelectorAll("[data-case-section]")];
+    caseNavButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = document.getElementById(button.dataset.caseTarget);
+        if (target) target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+      });
+    });
+
+    const caseSectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        caseNavButtons.forEach((button) => {
+          button.classList.toggle("is-active", button.dataset.caseTarget === entry.target.id);
+        });
+      });
+    }, { rootMargin: "-22% 0px -62% 0px", threshold: 0 });
+    caseSections.forEach((section) => caseSectionObserver.observe(section));
+
+    const moveToSiblingProject = (offset) => {
+      const keys = Object.keys(projectData);
+      const currentIndex = keys.indexOf(activeProjectKey);
+      const nextIndex = (currentIndex + offset + keys.length) % keys.length;
+      showProjectDetail(keys[nextIndex]);
+    };
+    document.getElementById("previousProject").addEventListener("click", () => moveToSiblingProject(-1));
+    document.getElementById("nextProject").addEventListener("click", () => moveToSiblingProject(1));
+
+    const showPortfolioSection = (id, shouldUpdateRoute = true) => {
+      const section = document.getElementById(id);
+      if (!section) return;
+      setProjectEditing(false);
+      document.body.classList.remove("is-detail-view");
+      setActiveNavigation(id);
+      if (shouldUpdateRoute) {
+        updateRoute(`#${id}`);
+      }
+      requestAnimationFrame(() => scrollToSection(section));
+    };
+
+    const getProjectKeyFromRoute = () => {
+      const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      if (!hash.startsWith("project-detail")) return "";
+      const [, key] = hash.split("/");
+      return key || activeProjectKey;
+    };
+
+    const applyRoute = () => {
+      const routedProject = getProjectKeyFromRoute();
+      if (routedProject) {
+        showProjectDetail(routedProject, false);
+        return;
+      }
+      const sectionId = window.location.hash.replace(/^#/, "") || "cover";
+      showPortfolioSection(sectionId, false);
+    };
+
+    const persistProjectEdits = () => {
+      savedProjects[activeProjectKey] = projectData[activeProjectKey];
+      try {
+        localStorage.setItem(projectStorageKey, JSON.stringify(savedProjects));
+        projectDetailStatus.textContent = "修改已保存";
+      } catch (error) {
+        projectDetailStatus.textContent = "已保存在当前页面状态";
+      }
+    };
+
+    projectEditToggle.addEventListener("click", () => {
+      setProjectEditing(!isProjectEditing);
+      projectDetailStatus.textContent = isProjectEditing ? "编辑中" : "";
+    });
+
+    projectSave.addEventListener("click", () => {
+      projectData[activeProjectKey] = {
+        ...projectData[activeProjectKey],
+        title: projectFields.title.textContent.trim(),
+        company: projectFields.company.textContent.trim(),
+        role: projectFields.role.textContent.trim(),
+        period: projectFields.period.textContent.trim(),
+        summary: projectFields.summary.textContent.trim(),
+        problemsHtml: projectFields.problems.innerHTML.trim(),
+        actionsHtml: projectFields.actions.innerHTML.trim(),
+        outcomesHtml: projectFields.outcomes.innerHTML.trim(),
+        tagsHtml: projectFields.tags.innerHTML.trim()
+      };
+      persistProjectEdits();
+      setProjectEditing(false);
+    });
+
+    projectReset.addEventListener("click", () => {
+      projectData[activeProjectKey] = cloneProject(projectDefaults[activeProjectKey]);
+      delete savedProjects[activeProjectKey];
+      try {
+        localStorage.setItem(projectStorageKey, JSON.stringify(savedProjects));
+      } catch (error) {
+        savedProjects = readSavedProjects();
+      }
+      renderProjectDetail(activeProjectKey);
+      projectDetailStatus.textContent = "已恢复默认";
+    });
+
+    projectBack.addEventListener("click", () => {
+      showPortfolioSection("work");
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const targetId = link.getAttribute("href").slice(1);
+        if (!targetId || targetId.startsWith("project-detail")) return;
+        event.preventDefault();
+        showPortfolioSection(targetId);
+      });
+    });
+
+    document.querySelectorAll(".work-card").forEach((button) => {
+      button.addEventListener("click", () => {
+        const stage = button.closest(".work-stage");
+        stage.querySelectorAll(".work-card").forEach((item) => item.classList.remove("is-active"));
+        button.classList.add("is-active");
+        const caption = stage.querySelector(".gallery-caption");
+        if (caption) caption.textContent = button.dataset.caption;
+        showProjectDetail(button.dataset.project);
+      });
+    });
+
+    document.querySelectorAll("[data-open-project]").forEach((button) => {
+      button.addEventListener("click", () => {
+        showProjectDetail(button.dataset.openProject);
+      });
+    });
+
+    renderProjectDetail(activeProjectKey);
+    applyRoute();
+    window.addEventListener("popstate", applyRoute);
+
+    document.querySelectorAll(".process-item").forEach((button) => {
+      button.addEventListener("click", () => {
+        const stage = button.closest(".process-stage");
+        stage.querySelectorAll(".process-item").forEach((item) => item.classList.remove("is-active"));
+        button.classList.add("is-active");
+        const detail = stage.querySelector(".process-detail");
+        if (detail) detail.textContent = button.dataset.process;
+      });
+    });
+
+    let counted = false;
+    const countMetrics = () => {
+      if (counted) return;
+      counted = true;
+      document.querySelectorAll(".count").forEach((counter) => {
+        const target = Number(counter.dataset.target);
+        const startedAt = performance.now();
+        const duration = 1050;
+        const tick = (now) => {
+          const progress = Math.min((now - startedAt) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          counter.textContent = Math.round(target * eased);
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    };
+
+    const metricsObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          countMetrics();
+          metricsObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.35 });
+
+    metricsObserver.observe(document.getElementById("metrics"));
+
+    const copyStatus = document.getElementById("copyStatus");
+    document.getElementById("copyEmail").addEventListener("click", async () => {
+      const email = "a742058032@163.com";
+      try {
+        await navigator.clipboard.writeText(email);
+        copyStatus.textContent = "邮箱已复制";
+      } catch (error) {
+        copyStatus.textContent = email;
+      }
+    });
+  </script>
 </body>
 </html>
